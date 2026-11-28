@@ -1,0 +1,69 @@
+{
+  "results": [
+    {
+      "name": "Router 7 public landing",
+      "status": "PASS"
+    },
+    {
+      "name": "Protected route redirects anonymous user",
+      "status": "PASS"
+    },
+    {
+      "name": "Login and nested workspace routing",
+      "status": "PASS"
+    },
+    {
+      "name": "Approved invoice financial fields remain read-only",
+      "status": "PASS"
+    },
+    {
+      "name": "Separate approved payment control is enabled",
+      "status": "PASS"
+    },
+    {
+      "name": "Payment control marks approved invoice paid",
+      "status": "PASS"
+    },
+    {
+      "name": "Browser sends invoice revision precondition",
+      "status": "PASS"
+    },
+    {
+      "name": "Stale browser tab payment update rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Stale conflict is visible to user",
+      "status": "PASS"
+    },
+    {
+      "name": "Paid state persists after reload",
+      "status": "PASS"
+    },
+    {
+      "name": "Payment audit committed",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin audit navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "Logout clears browser authentication",
+      "status": "PASS"
+    },
+    {
+      "name": "Clerk fixture created",
+      "status": "PASS"
+    },
+    {
+      "name": "Clerk audit route denied after router upgrade",
+      "status": "PASS"
+    },
+    {
+      "name": "Clerk backend audit API denied",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": []
+}

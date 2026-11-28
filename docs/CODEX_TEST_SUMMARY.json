@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "backend": {
+    "tests": 48,
+    "passed": 48,
+    "failed": 0,
+    "durationMs": 36057.5255,
+    "provider": "heuristic"
+  },
+  "providerTests": {
+    "tests": 6,
+    "passed": 6,
+    "failed": 0,
+    "controlledResponses": true
+  },
+  "frontend": {
+    "build": "PASS",
+    "lint": "FAIL: eslint missing",
+    "existingTestSuite": "not configured"
+  },
+  "secretScan": {
+    "checked": 115,
+    "matches": []
+  },
+  "envUnchanged": true
+}

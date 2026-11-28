@@ -1,0 +1,50 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini",
+  "amountDue": null,
+  "status": "PASS",
+  "data": {
+    "vendor": {
+      "name": "Audit Supplies",
+      "address": null,
+      "email": null,
+      "taxId": null
+    },
+    "invoice": {
+      "number": "TEST-NULL-001",
+      "date": "2026-11-01",
+      "dueDate": "2026-11-30",
+      "currency": "USD",
+      "purchaseOrderNumber": null
+    },
+    "lineItems": [
+      {
+        "description": "Pen",
+        "quantity": 1,
+        "taxAmount": null,
+        "taxRate": null,
+        "total": 10,
+        "unitPrice": 10
+      }
+    ],
+    "totals": {
+      "subtotal": 10,
+      "taxTotal": 0,
+      "discount": null,
+      "grandTotal": 10,
+      "amountDue": null
+    },
+    "fieldConfidence": {
+      "vendor.name": 1,
+      "invoiceNumber": 1,
+      "invoiceDate": 1,
+      "dueDate": 1,
+      "currency": 1,
+      "lineItems": 1,
+      "subtotal": 1,
+      "taxTotal": 1,
+      "grandTotal": 1
+    },
+    "notes": null
+  }
+}

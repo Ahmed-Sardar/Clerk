@@ -1,0 +1,241 @@
+{
+  "generatedAt": "2026-11-28T17:41:36.577Z",
+  "invoices": [
+    {
+      "key": "clean",
+      "fileName": "clean-invoice-acme.pdf",
+      "mimeType": "application/pdf",
+      "kind": "pdf",
+      "bytes": 2600,
+      "description": "Clean digital PDF, correct arithmetic, GBP",
+      "duplicateOf": null,
+      "expected": {
+        "vendorName": "ACME Industrial Supplies Ltd",
+        "invoiceNumber": "INV-2024-1042",
+        "invoiceDate": "2024-03-12",
+        "dueDate": "2024-04-11",
+        "currency": "GBP",
+        "lineItemCount": 3,
+        "subtotal": 570,
+        "taxTotal": 114,
+        "grandTotal": 684,
+        "verification": "pass",
+        "duplicate": "none"
+      },
+      "totals": {
+        "subtotal": 570,
+        "taxTotal": 114,
+        "discount": 0,
+        "grandTotal": 684,
+        "amountDue": 684
+      },
+      "items": [
+        {
+          "description": "Steel bolts M8 x 40",
+          "quantity": 120,
+          "unitPrice": 2.5,
+          "taxRate": 20,
+          "taxAmount": 60,
+          "total": 300
+        },
+        {
+          "description": "Galvanized washers 12mm",
+          "quantity": 300,
+          "unitPrice": 0.4,
+          "taxRate": 20,
+          "taxAmount": 24,
+          "total": 120
+        },
+        {
+          "description": "Hex nuts M8 zinc plated",
+          "quantity": 500,
+          "unitPrice": 0.3,
+          "taxRate": 20,
+          "taxAmount": 30,
+          "total": 150
+        }
+      ]
+    },
+    {
+      "key": "scanned",
+      "fileName": "scanned-invoice-sunrise.jpg",
+      "mimeType": "image/jpeg",
+      "kind": "jpg",
+      "bytes": 54039,
+      "description": "Low-quality scanned JPG (OCR path), USD",
+      "duplicateOf": null,
+      "expected": {
+        "vendorName": "Sunrise Office Supplies",
+        "invoiceNumber": "INV-2024-2087",
+        "currency": "USD",
+        "lineItemCount": 2,
+        "subtotal": 175,
+        "taxTotal": 8.75,
+        "grandTotal": 183.75,
+        "verification": "pass",
+        "duplicate": "none",
+        "notes": "Requires OCR; extraction accuracy depends on scan quality."
+      },
+      "totals": {
+        "subtotal": 175,
+        "taxTotal": 8.75,
+        "discount": 0,
+        "grandTotal": 183.75,
+        "amountDue": 183.75
+      },
+      "items": [
+        {
+          "description": "A4 copy paper reams",
+          "quantity": 10,
+          "unitPrice": 4.5,
+          "taxAmount": 2.25,
+          "total": 45
+        },
+        {
+          "description": "Laser toner cartridge",
+          "quantity": 2,
+          "unitPrice": 65,
+          "taxAmount": 6.5,
+          "total": 130
+        }
+      ]
+    },
+    {
+      "key": "missing",
+      "fileName": "missing-fields-cobalt.png",
+      "mimeType": "image/png",
+      "kind": "png",
+      "bytes": 69445,
+      "description": "PNG with missing invoice date, due date and currency",
+      "duplicateOf": null,
+      "expected": {
+        "vendorName": "Cobalt Freight Services",
+        "invoiceNumber": "INV-2024-3310",
+        "invoiceDate": null,
+        "currency": null,
+        "lineItemCount": 1,
+        "subtotal": 2250,
+        "taxTotal": 0,
+        "grandTotal": 2250,
+        "verification": "fail (missing invoice date, missing currency)",
+        "duplicate": "none"
+      },
+      "totals": {
+        "subtotal": 2250,
+        "taxTotal": 0,
+        "discount": 0,
+        "grandTotal": 2250,
+        "amountDue": 2250
+      },
+      "items": [
+        {
+          "description": "Freight container 40ft",
+          "quantity": 3,
+          "unitPrice": 750,
+          "taxAmount": 0,
+          "total": 2250
+        }
+      ]
+    },
+    {
+      "key": "wrong-math",
+      "fileName": "wrong-math-northwind.pdf",
+      "mimeType": "application/pdf",
+      "kind": "pdf",
+      "bytes": 2482,
+      "description": "PDF with correct line items but wrong subtotal and grand total, EUR",
+      "duplicateOf": null,
+      "expected": {
+        "vendorName": "Northwind Traders BV",
+        "invoiceNumber": "INV-2024-4001",
+        "currency": "EUR",
+        "lineItemCount": 2,
+        "subtotal": 550,
+        "taxTotal": 110,
+        "grandTotal": 700,
+        "verification": "fail (subtotal and grand total do not match line items)",
+        "duplicate": "none"
+      },
+      "totals": {
+        "subtotal": 550,
+        "taxTotal": 110,
+        "discount": 0,
+        "grandTotal": 700,
+        "amountDue": 700
+      },
+      "items": [
+        {
+          "description": "Office chair ergonomic",
+          "quantity": 5,
+          "unitPrice": 100,
+          "taxRate": 20,
+          "taxAmount": 100,
+          "total": 500
+        },
+        {
+          "description": "Monitor stand aluminium",
+          "quantity": 2,
+          "unitPrice": 50,
+          "taxRate": 20,
+          "taxAmount": 20,
+          "total": 100
+        }
+      ]
+    },
+    {
+      "key": "duplicate",
+      "fileName": "duplicate-copy-acme.pdf",
+      "mimeType": "application/pdf",
+      "kind": "pdf",
+      "bytes": 2600,
+      "description": "Second copy of the clean ACME invoice with a different file name",
+      "duplicateOf": "clean",
+      "expected": {
+        "vendorName": "ACME Industrial Supplies Ltd",
+        "invoiceNumber": "INV-2024-1042",
+        "invoiceDate": "2024-03-12",
+        "dueDate": "2024-04-11",
+        "currency": "GBP",
+        "lineItemCount": 3,
+        "subtotal": 570,
+        "taxTotal": 114,
+        "grandTotal": 684,
+        "verification": "pass",
+        "duplicate": "none"
+      },
+      "totals": {
+        "subtotal": 570,
+        "taxTotal": 114,
+        "discount": 0,
+        "grandTotal": 684,
+        "amountDue": 684
+      },
+      "items": [
+        {
+          "description": "Steel bolts M8 x 40",
+          "quantity": 120,
+          "unitPrice": 2.5,
+          "taxRate": 20,
+          "taxAmount": 60,
+          "total": 300
+        },
+        {
+          "description": "Galvanized washers 12mm",
+          "quantity": 300,
+          "unitPrice": 0.4,
+          "taxRate": 20,
+          "taxAmount": 24,
+          "total": 120
+        },
+        {
+          "description": "Hex nuts M8 zinc plated",
+          "quantity": 500,
+          "unitPrice": 0.3,
+          "taxRate": 20,
+          "taxAmount": 30,
+          "total": 150
+        }
+      ]
+    }
+  ]
+}

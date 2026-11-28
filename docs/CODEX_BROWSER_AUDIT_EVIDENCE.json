@@ -1,0 +1,92 @@
+{
+  "results": [
+    {
+      "name": "Signed-out navbar",
+      "status": "PASS"
+    },
+    {
+      "name": "Hero pointer tilt",
+      "status": "PASS",
+      "details": "transform-style: preserve-3d; transform: rotateX(1.40113deg) rotateY(3.12681deg);"
+    },
+    {
+      "name": "Reduced motion disables pointer tilt",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced motion CSS disables decorative animation",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile menu opens",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile menu closes on Escape",
+      "status": "PASS"
+    },
+    {
+      "name": "Browser login",
+      "status": "PASS"
+    },
+    {
+      "name": "Authenticated navbar links to dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Profile form persists",
+      "status": "PASS"
+    },
+    {
+      "name": "Password form",
+      "status": "PASS"
+    },
+    {
+      "name": "Payment status form persists unpaid",
+      "status": "PASS"
+    },
+    {
+      "name": "Payment status reload",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF preview has fetched blob",
+      "status": "PASS"
+    },
+    {
+      "name": "Browser document download byte comparison",
+      "status": "PASS"
+    },
+    {
+      "name": "Drag-and-drop accepts six PDF files",
+      "status": "PASS"
+    },
+    {
+      "name": "Upload progress rendered",
+      "status": "PASS",
+      "details": "0"
+    },
+    {
+      "name": "Drag-and-drop upload completes",
+      "status": "PASS"
+    },
+    {
+      "name": "History has multiple pages",
+      "status": "PASS"
+    },
+    {
+      "name": "History pagination advances",
+      "status": "PASS"
+    },
+    {
+      "name": "History pagination returns",
+      "status": "PASS"
+    },
+    {
+      "name": "Native PDF visual rendering",
+      "status": "PASS",
+      "details": "After allowing native viewer initialization, screenshot codex-pdf-review-fixed.png visibly rendered the full invoice and PDF toolbar."
+    }
+  ],
+  "pageErrors": []
+}

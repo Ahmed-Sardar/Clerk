@@ -1,0 +1,18 @@
+{
+  "badge": {
+    "whiteSpace": "nowrap",
+    "height": 14,
+    "scrollHeight": 15
+  },
+  "lineItemTable": {
+    "width": 900,
+    "parentWidth": 540
+  },
+  "quantity": {
+    "value": "120",
+    "width": 90
+  },
+  "overflow": 0,
+  "mobileOverflow": 0,
+  "status": "PASS"
+}
