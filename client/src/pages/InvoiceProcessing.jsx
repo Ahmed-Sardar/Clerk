@@ -64,7 +64,7 @@ const InvoiceProcessing = () => {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-6 [&_.badge]:h-auto [&_.badge]:min-h-6 [&_.badge]:px-2.5 [&_.badge]:py-1 [&_.badge]:leading-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">Processing queue</h2>
@@ -83,7 +83,7 @@ const InvoiceProcessing = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <div className="app-card p-4">
           <p className="stat-label">Processing</p>
           <p className="mt-1 text-2xl font-semibold text-slate-900">{processing.length}</p>
@@ -127,20 +127,20 @@ const InvoiceProcessing = () => {
 
       {processing.length > 0 && (
         <div className="app-card">
-          <div className="flex items-center gap-2 border-b border-base-300 px-4 py-3">
+          <div className="flex flex-wrap items-center gap-3 border-b border-base-300 px-4 py-4">
             <Spinner className="h-4 w-4 text-navy-700" />
             <h3 className="font-semibold text-slate-900">In progress</h3>
           </div>
           <ul className="divide-y divide-base-200">
             {processing.map((invoice) => (
-              <li key={invoice._id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+              <li key={invoice._id} className="flex flex-wrap items-center justify-between gap-4 px-4 py-3">
                 <div>
                   <p className="text-sm font-medium text-slate-900">
                     {invoice.document?.originalName}
                   </p>
                   <p className="text-xs text-slate-500">Uploaded {timeAgo(invoice.createdAt)}</p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-3">
                   <span className="text-xs text-slate-500">Extracting & verifying…</span>
                   <StatusBadge status={invoice.status} />
                 </div>
@@ -152,25 +152,25 @@ const InvoiceProcessing = () => {
 
       {failed.length > 0 && (
         <div className="app-card">
-          <div className="flex items-center gap-2 border-b border-base-300 px-4 py-3">
+          <div className="flex flex-wrap items-center gap-3 border-b border-base-300 px-4 py-4">
             <AlertTriangle className="h-4 w-4 text-error" />
             <h3 className="font-semibold text-slate-900">Failed processing</h3>
           </div>
           <ul className="divide-y divide-base-200">
             {failed.map((invoice) => (
-              <li key={invoice._id} className="px-4 py-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+              <li key={invoice._id} className="px-4 py-4">
+                <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <p className="text-sm font-medium text-slate-900">
                       {invoice.document?.originalName}
                     </p>
                     <p className="text-xs text-slate-500">Uploaded {timeAgo(invoice.createdAt)}</p>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-3">
                     <StatusBadge status={invoice.status} />
                     <button
                       type="button"
-                      className="btn btn-outline btn-xs"
+                      className="btn btn-outline btn-sm"
                       onClick={() => reprocess(invoice._id)}
                       disabled={retrying[invoice._id]}
                     >
@@ -202,16 +202,16 @@ const InvoiceProcessing = () => {
 
       {completed.length > 0 && (
         <div className="app-card">
-          <div className="flex items-center justify-between border-b border-base-300 px-4 py-3">
-            <h3 className="flex items-center gap-2 font-semibold text-slate-900">
+          <div className="flex items-center justify-between border-b border-base-300 px-4 py-4">
+            <h3 className="flex flex-wrap items-center gap-3 font-semibold text-slate-900">
               <Clock className="h-4 w-4 text-slate-400" /> Recently completed
             </h3>
             <Link to="/invoices/history" className="text-sm font-medium text-navy-700 hover:underline">
               Full history
             </Link>
           </div>
-          <div className="overflow-x-auto">
-            <table className="table table-sm">
+          <div className="overflow-x-auto pb-2">
+            <table className="table w-full min-w-[960px] text-sm [&_td]:align-middle [&_th]:whitespace-nowrap">
               <thead>
                 <tr className="border-b border-base-300">
                   <th className="table-cell-head">Invoice</th>
@@ -225,19 +225,19 @@ const InvoiceProcessing = () => {
               <tbody>
                 {completed.map((invoice) => (
                   <tr key={invoice._id} className="hover:bg-base-200/60">
-                    <td className="px-4 py-2 text-sm font-medium text-slate-900">
+                    <td className="whitespace-nowrap px-4 py-4 text-sm font-medium text-slate-900">
                       {invoice.invoiceNumber || '(no number)'}
                     </td>
-                    <td className="px-4 py-2 text-sm text-slate-700">{invoice.vendor?.name || '—'}</td>
-                    <td className="px-4 py-2 text-sm">{formatMoney(invoice.grandTotal, invoice.currency)}</td>
-                    <td className="px-4 py-2">
+                    <td className="min-w-[240px] max-w-[340px] px-4 py-4 text-sm leading-6 text-slate-700">{invoice.vendor?.name || '—'}</td>
+                    <td className="whitespace-nowrap px-4 py-4 text-sm">{formatMoney(invoice.grandTotal, invoice.currency)}</td>
+                    <td className="px-4 py-4">
                       <StatusBadge status={invoice.status} />
                     </td>
-                    <td className="px-4 py-2">
+                    <td className="px-4 py-4">
                       <DuplicateBadge classification={invoice.duplicate?.classification} />
                     </td>
-                    <td className="px-4 py-2 text-right">
-                      <Link to={`/invoices/${invoice._id}/review`} className="btn btn-ghost btn-xs">
+                    <td className="px-4 py-4 text-right">
+                      <Link to={`/invoices/${invoice._id}/review`} className="btn btn-ghost btn-sm whitespace-nowrap">
                         Open
                       </Link>
                     </td>

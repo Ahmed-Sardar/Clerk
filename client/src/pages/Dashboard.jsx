@@ -102,7 +102,7 @@ const Dashboard = () => {
   const totals = data?.totals;
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6 [&_.badge]:h-auto [&_.badge]:min-h-6 [&_.badge]:px-2.5 [&_.badge]:py-1 [&_.badge]:leading-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">
@@ -112,7 +112,7 @@ const Dashboard = () => {
             Live figures from MongoDB · generated {data ? formatDateTime(data.generatedAt) : '—'}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="join">
             {RANGES.map((option) => (
               <button
@@ -145,7 +145,7 @@ const Dashboard = () => {
 
       {data && (
         <>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
             <StatCard
               label="Total invoices"
               value={totals.totalInvoices}
@@ -206,16 +206,16 @@ const Dashboard = () => {
               }
             />
           ) : (
-            <div className="grid gap-4 xl:grid-cols-3">
-              <div className="app-card min-w-0 xl:col-span-2">
-                <div className="flex items-center justify-between border-b border-base-300 px-4 py-3">
+            <div className="grid min-w-0 gap-6 2xl:grid-cols-3">
+              <div className="app-card min-w-0 overflow-hidden 2xl:col-span-2">
+                <div className="flex items-center justify-between border-b border-base-300 px-4 py-4">
                   <h3 className="font-semibold text-slate-900">Recent invoices</h3>
                   <Link to="/invoices/history" className="text-sm font-medium text-navy-700 hover:underline">
                     View all
                   </Link>
                 </div>
-                <div className="overflow-x-auto">
-                  <table className="table table-sm">
+                <div className="overflow-x-auto pb-2">
+                  <table className="table w-full min-w-[820px] text-sm [&_td]:align-middle [&_th]:whitespace-nowrap">
                     <thead>
                       <tr className="border-b border-base-300">
                         <th className="table-cell-head">Invoice</th>
@@ -229,30 +229,30 @@ const Dashboard = () => {
                     <tbody>
                       {data.recentInvoices.map((invoice) => (
                         <tr key={invoice._id} className="hover:bg-base-200/60">
-                          <td className="px-4 py-2">
+                          <td className="px-4 py-4">
                             <p className="whitespace-nowrap font-medium text-slate-900">
                               {invoice.invoiceNumber || '(no number)'}
                             </p>
-                            <p className="text-xs text-slate-500">
+                            <p className="mt-1 text-xs leading-5 text-slate-500">
                               {timeAgo(invoice.createdAt)}
                             </p>
                           </td>
-                          <td className="px-4 py-2 text-sm text-slate-700">
+                          <td className="min-w-[180px] max-w-[260px] px-4 py-4 text-sm leading-6 text-slate-700">
                             {invoice.vendor?.name || '—'}
                           </td>
-                          <td className="px-4 py-2 text-sm font-medium text-slate-900">
+                          <td className="whitespace-nowrap px-4 py-4 text-sm font-medium text-slate-900">
                             {formatMoney(invoice.grandTotal, invoice.currency)}
                           </td>
-                          <td className="px-4 py-2">
+                          <td className="px-4 py-4">
                             <StatusBadge status={invoice.status} />
                           </td>
-                          <td className="px-4 py-2">
+                          <td className="px-4 py-4">
                             <DuplicateBadge classification={invoice.duplicate?.classification} />
                           </td>
-                          <td className="px-4 py-2">
+                          <td className="px-4 py-4">
                             <Link
                               to={`/invoices/${invoice._id}/review`}
-                              className="btn btn-ghost btn-xs"
+                              className="btn btn-ghost btn-sm whitespace-nowrap"
                             >
                               Review
                             </Link>
@@ -265,7 +265,7 @@ const Dashboard = () => {
               </div>
 
               <div className="app-card min-w-0">
-                <div className="flex items-center justify-between border-b border-base-300 px-4 py-3">
+                <div className="flex items-center justify-between border-b border-base-300 px-4 py-4">
                   <h3 className="font-semibold text-slate-900">Recent activity</h3>
                   <Activity className="h-4 w-4 text-slate-400" />
                 </div>
@@ -274,8 +274,8 @@ const Dashboard = () => {
                     <li className="px-4 py-6 text-center text-sm text-slate-500">No activity yet.</li>
                   )}
                   {data.recentActivity.map((log) => (
-                    <li key={log._id} className="flex gap-3 px-4 py-3">
-                      <div className="mt-0.5">
+                    <li key={log._id} className="flex gap-4 px-4 py-4">
+                      <div className="mt-0.5 shrink-0">
                         {log.action.includes('FAILED') || log.action.includes('REJECTED') ? (
                           <AlertTriangle className="h-4 w-4 text-error" />
                         ) : log.action.includes('APPROVED') ? (
@@ -288,8 +288,8 @@ const Dashboard = () => {
                         <p className="text-sm text-slate-800">
                           {ACTION_LABELS[log.action] || log.action}
                         </p>
-                        <p className="truncate text-xs text-slate-500">{log.description}</p>
-                        <p className="mt-0.5 text-[11px] text-slate-400">
+                        <p className="mt-1 break-words text-xs leading-5 text-slate-500">{log.description}</p>
+                        <p className="mt-1.5 text-xs leading-5 text-slate-400">
                           {log.actorName} · {timeAgo(log.createdAt)}
                         </p>
                       </div>
