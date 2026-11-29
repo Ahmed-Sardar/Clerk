@@ -1,5 +1,6 @@
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import './AuthLayout.css';
 
 const FEATURES = [
   'Gemini-powered structured extraction with per-field confidence',
@@ -9,8 +10,8 @@ const FEATURES = [
 ];
 
 const AuthLayout = ({ children, title, subtitle, footer }) => (
-  <div className="grid min-h-screen lg:grid-cols-2">
-    <div className="hidden flex-col justify-between bg-navy-900 p-10 text-white lg:flex">
+  <div className="auth-screen grid min-h-screen lg:grid-cols-2">
+    <div className="auth-brand hidden flex-col justify-between bg-navy-900 p-10 text-white lg:flex">
       <div className="flex items-center gap-3">
         <div className="rounded-xl bg-white/10 p-2.5">
           <ShieldCheck className="h-6 w-6" />
@@ -21,7 +22,7 @@ const AuthLayout = ({ children, title, subtitle, footer }) => (
         </div>
       </div>
 
-      <div className="max-w-md">
+      <div className="auth-intro max-w-md">
         <h1 className="text-3xl font-semibold leading-tight">
           Extract, verify and de-duplicate invoices before they are paid.
         </h1>
@@ -44,11 +45,11 @@ const AuthLayout = ({ children, title, subtitle, footer }) => (
       </p>
     </div>
 
-    <div className="flex items-center justify-center bg-base-200 px-4 py-10">
-      <div className="w-full max-w-md">
+    <div className="auth-form-panel flex items-center justify-center bg-base-200 px-4 py-10">
+      <div className="auth-form-content w-full max-w-md">
         <Link
           to="/"
-          className="mb-6 inline-flex min-h-10 items-center gap-2 rounded-md px-1 text-sm font-medium text-navy-800 transition-colors hover:text-navy-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2"
+          className="auth-home-link mb-6 inline-flex min-h-10 items-center gap-2 rounded-md px-1 text-sm font-medium text-navy-800 transition-colors hover:text-navy-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to home
@@ -59,7 +60,7 @@ const AuthLayout = ({ children, title, subtitle, footer }) => (
           </div>
           <span className="font-semibold text-slate-900">InvoiceGuard AI</span>
         </div>
-        <div className="app-card p-6 sm:p-8">
+        <div className="auth-card app-card p-6 sm:p-8">
           <h2 className="text-xl font-semibold text-slate-900">{title}</h2>
           {subtitle && <p className="mt-1 text-sm text-slate-600">{subtitle}</p>}
           <div className="mt-6">{children}</div>
