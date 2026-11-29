@@ -1,4 +1,5 @@
-import { ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const FEATURES = [
   'Gemini-powered structured extraction with per-field confidence',
@@ -45,6 +46,13 @@ const AuthLayout = ({ children, title, subtitle, footer }) => (
 
     <div className="flex items-center justify-center bg-base-200 px-4 py-10">
       <div className="w-full max-w-md">
+        <Link
+          to="/"
+          className="mb-6 inline-flex min-h-10 items-center gap-2 rounded-md px-1 text-sm font-medium text-navy-800 transition-colors hover:text-navy-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 focus-visible:ring-offset-2"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Back to home
+        </Link>
         <div className="mb-6 flex items-center gap-2 lg:hidden">
           <div className="rounded-lg bg-navy-900 p-2">
             <ShieldCheck className="h-5 w-5 text-white" />

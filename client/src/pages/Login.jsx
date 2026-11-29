@@ -102,7 +102,7 @@ const Login = () => {
         </button>
 
         <p className="text-center text-xs text-slate-500">
-          Sessions use an httpOnly cookie. Refreshing the page keeps you signed in.
+          
         </p>
       </form>
     </AuthLayout>
