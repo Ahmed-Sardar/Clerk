@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import * as invoiceController from '../controllers/invoiceController.js';
-import { authenticate } from '../middleware/auth.js';
+import { authenticate, authorize } from '../middleware/auth.js';
 import { uploadInvoiceFiles, validateUploadedFiles } from '../middleware/upload.js';
 import { uploadLimiter } from '../middleware/rateLimits.js';
 import { validate } from '../middleware/validate.js';
@@ -28,6 +28,7 @@ router.get('/', validate(invoiceQuerySchema, 'query'), invoiceController.listInv
 router.get('/:id', invoiceController.getInvoice);
 router.get('/:id/document', invoiceController.getInvoiceDocument);
 router.get('/:id/audit', invoiceController.getInvoiceAuditTrail);
+router.delete('/:id', authorize('admin'), invoiceController.deleteInvoice);
 
 router.patch('/:id', validate(updateInvoiceSchema), invoiceController.updateInvoice);
 router.patch(

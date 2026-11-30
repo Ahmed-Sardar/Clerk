@@ -3,6 +3,7 @@ import { connectDatabase, ensureIndexes, disconnectDatabase } from './config/db.
 import { env } from './config/env.js';
 import { logger, setLogLevel } from './utils/logger.js';
 import { ensureStorage } from './utils/fileStorage.js';
+import { startDocumentDeletionWorker } from './services/documents/documentDeletion.js';
 
 setLogLevel(env.logLevel);
 
@@ -17,9 +18,11 @@ const start = async () => {
     const server = app.listen(env.port, host, () => {
       logger.info('API server listening', { url: `http://${host}:${env.port}` });
     });
+    const stopDocumentDeletionWorker = startDocumentDeletionWorker();
 
     const shutdown = async (signal) => {
       logger.info('Shutting down', { signal });
+      stopDocumentDeletionWorker();
       server.close(async () => {
         await disconnectDatabase();
         process.exit(0);

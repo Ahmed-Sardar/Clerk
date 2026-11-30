@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useFieldArray, useForm } from 'react-hook-form';
 import {
   AlertTriangle,
@@ -22,6 +22,7 @@ import api, { documentDownloadUrl, fetchDocumentBlob } from '../api/client.js';
 import { useToast } from '../context/ToastContext.jsx';
 import { ConfidenceBadge, DuplicateBadge, StatusBadge } from '../components/StatusBadge.jsx';
 import { ErrorState, PageLoader, Spinner } from '../components/States.jsx';
+import DeleteInvoiceButton from '../components/DeleteInvoiceButton.jsx';
 import {
   formatDateInput,
   formatDateTime,
@@ -156,6 +157,7 @@ const FieldConfidence = ({ invoice, field }) => {
 
 const InvoiceReview = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const toast = useToast();
   const [invoice, setInvoice] = useState(null);
   const [audit, setAudit] = useState([]);
@@ -449,6 +451,7 @@ const InvoiceReview = () => {
             {acting === 'check-duplicates' ? <Spinner className="h-4 w-4" /> : <CopyCheck className="h-4 w-4" />}
             Re-check duplicates
           </button>
+          <DeleteInvoiceButton invoice={invoice} onDeleted={() => navigate('/invoices/history', { replace: true })} />
           {!readOnly && (
             <button
               type="button"

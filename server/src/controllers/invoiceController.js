@@ -12,11 +12,13 @@ import {
 import { criticalCheckFailures } from '../services/verification/verifyInvoice.js';
 import { createStoredReadStream, statStoredFile } from '../utils/fileStorage.js';
 import { escapeRegex, formatDateOnly } from '../utils/normalize.js';
-import { transactionalHandler, assertInvoiceVersion } from '../utils/transaction.js';
+import { transactionalHandler, assertInvoiceVersion, afterCommit } from '../utils/transaction.js';
 import { lockInvoiceIdentity } from '../services/duplicate/duplicateService.js';
+import { DocumentDeletion } from '../models/DocumentDeletion.js';
+import { scheduleDocumentDeletion } from '../services/documents/documentDeletion.js';
 
 const LIST_PROJECTION =
-  'invoiceNumber vendor invoiceDate dueDate currency grandTotal amountDue status paymentStatus duplicate verification.score verification.passed verification.criticalFailures extraction.provider extraction.ocrUsed extraction.confidenceOverall document.originalName document.mimeType document.size document.pageCount uploadedBy reviewedBy reviewedAt createdAt updatedAt';
+  'invoiceNumber vendor invoiceDate dueDate currency grandTotal amountDue status paymentStatus duplicate verification.score verification.passed verification.criticalFailures extraction.provider extraction.ocrUsed extraction.confidenceOverall document.originalName document.mimeType document.size document.pageCount uploadedBy reviewedBy reviewedAt createdAt updatedAt __v';
 
 const buildListFilter = (query) => {
   const filter = {};
@@ -183,6 +185,34 @@ export const getInvoiceDocument = asyncHandler(async (req, res, next) => {
   });
   res.once('close', () => stream.destroy());
   stream.pipe(res);
+});
+
+export const deleteInvoice = transactionalHandler(async (req, res) => {
+  // Re-check the refreshed user loaded by transactionalHandler as well as the route guard.
+  if (req.user.role !== 'admin') throw AppError.forbidden('Only administrators can delete invoices.');
+  const invoice = await Invoice.findById(req.params.id).select('+document.storageKey');
+  if (!invoice) throw AppError.notFound('Invoice not found.');
+  assertInvoiceVersion(req, invoice);
+
+  await recordAudit({
+    action: AUDIT_ACTIONS.DELETION,
+    description: `${req.user.name} permanently deleted invoice ${invoice.invoiceNumber || invoice.document.originalName}`,
+    actor: req.user, invoice, req,
+    metadata: {
+      originalName: invoice.document.originalName,
+      vendor: invoice.vendor?.name || null,
+      currency: invoice.currency,
+      grandTotal: invoice.grandTotal,
+      status: invoice.status,
+      paymentStatus: invoice.paymentStatus,
+      reviewedAt: invoice.reviewedAt,
+    },
+  });
+  const deleted = await Invoice.deleteOne({ _id: invoice._id, __v: invoice.__v });
+  if (deleted.deletedCount !== 1) throw AppError.conflict('Invoice changed. Reload it before deleting.');
+  await DocumentDeletion.create({ storageKey: invoice.document.storageKey });
+  afterCommit(scheduleDocumentDeletion);
+  return sendSuccess(res, { message: 'Invoice deleted. Audit history has been retained.' });
 });
 
 const diffValue = (from, to) => {

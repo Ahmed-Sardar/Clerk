@@ -9,6 +9,7 @@ import { formatDateTime } from '../lib/format.js';
 const ACTION_TONES = {
   INVOICE_APPROVED: 'badge-success text-white',
   INVOICE_REJECTED: 'badge-error text-white',
+  INVOICE_DELETED: 'badge-error text-white',
   INVOICE_EXTRACTION_FAILED: 'badge-error badge-outline',
   DUPLICATE_DETECTED: 'badge-warning text-white',
   INVOICE_UPLOADED: 'badge-primary',
@@ -222,7 +223,9 @@ const AuditLogs = () => {
                         <p className="text-[11px] text-slate-500">{log.actorRole || '—'}</p>
                       </td>
                       <td className="px-4 py-2 text-xs">
-                        {log.invoice ? (
+                        {log.action === 'INVOICE_DELETED' ? (
+                          <span>{log.invoiceNumber || 'Deleted invoice'}</span>
+                        ) : log.invoice ? (
                           <Link
                             to={`/invoices/${log.invoice}/review`}
                             className="font-medium text-navy-700 hover:underline"
