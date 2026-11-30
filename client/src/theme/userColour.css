@@ -1,0 +1,98 @@
+aside.user-colour-sidebar {
+  background-color: var(--user-colour);
+  color: var(--user-on-colour);
+}
+
+.user-colour-sidebar .text-white,
+.user-colour-sidebar .text-navy-100,
+.user-colour-sidebar .text-navy-200,
+.user-colour-sidebar .text-navy-300 {
+  color: var(--user-on-colour);
+}
+
+.user-colour-sidebar nav a[aria-current='page'] {
+  background-color: white;
+  color: var(--user-accent);
+}
+
+.user-colour-sidebar nav a:not([aria-current='page']):hover,
+.user-colour-sidebar button:hover {
+  color: var(--user-on-colour);
+}
+
+.user-colour-sidebar .border-white\/10 {
+  border-color: rgb(var(--user-on-colour-rgb) / 18%);
+}
+
+.sidebar-colour-picker summary::-webkit-details-marker {
+  display: none;
+}
+
+.sidebar-colour-picker summary:hover {
+  background-color: rgb(var(--user-on-colour-rgb) / 8%);
+}
+
+.user-colour-sidebar :focus-visible {
+  outline: 2px solid var(--user-on-colour);
+  outline-offset: 3px;
+}
+
+.user-colour-sidebar .colour-swatch {
+  border-color: rgb(var(--user-on-colour-rgb) / 35%);
+}
+
+.user-colour-sidebar .colour-swatch[aria-pressed='true'] {
+  border-color: var(--user-on-colour);
+  box-shadow: 0 0 0 2px var(--user-colour), 0 0 0 3px var(--user-on-colour);
+}
+
+.auth-screen.user-colour-theme .auth-brand,
+.auth-screen.user-colour-theme .auth-form-content > .lg\:hidden > div {
+  background-color: var(--user-colour);
+  color: var(--user-on-colour);
+}
+
+.auth-screen.user-colour-theme .auth-brand .text-navy-100,
+.auth-screen.user-colour-theme .auth-brand .text-navy-200,
+.auth-screen.user-colour-theme .auth-brand .text-navy-300,
+.auth-screen.user-colour-theme .auth-form-content > .lg\:hidden svg {
+  color: var(--user-on-colour);
+}
+
+.auth-screen.user-colour-theme .auth-brand::before {
+  background:
+    radial-gradient(ellipse at 18% 18%, rgb(var(--user-on-colour-rgb) / 12%), transparent 45%),
+    radial-gradient(ellipse at 85% 80%, rgb(var(--user-on-colour-rgb) / 8%), transparent 45%);
+}
+
+.auth-screen.user-colour-theme .auth-brand::after {
+  background-image:
+    linear-gradient(rgb(var(--user-on-colour-rgb) / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--user-on-colour-rgb) / 4%) 1px, transparent 1px);
+}
+
+.auth-screen.user-colour-theme .auth-form-panel {
+  background-image:
+    radial-gradient(ellipse at 100% 0%, rgb(var(--user-colour-rgb) / 10%), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgb(var(--user-colour-rgb) / 5%), transparent 50%);
+}
+
+.auth-screen.user-colour-theme .auth-card,
+.auth-screen.user-colour-theme .auth-card:focus-within {
+  border-top-color: var(--user-accent);
+}
+
+.auth-screen.user-colour-theme .auth-card button[type='submit'] {
+  background-color: var(--user-colour);
+  border-color: var(--user-colour);
+  color: var(--user-on-colour);
+}
+
+.auth-screen.user-colour-theme a {
+  color: var(--user-accent);
+}
+
+.auth-screen.user-colour-theme .field-input:focus {
+  border-color: var(--user-accent);
+  box-shadow: 0 0 0 3px rgb(var(--user-colour-rgb) / 16%);
+}
