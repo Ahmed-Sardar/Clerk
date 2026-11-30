@@ -18,7 +18,7 @@ JWTs carry a server-checked session version. Logout revokes all sessions for the
 
 Financial mutations and audit records commit together with majority write concern. Audit failure aborts the change and no success response or session cookie is sent before commit. PDF/OCR/AI work runs outside the transaction; only its results and audits are committed together. Upload processing is scheduled after upload commit.
 
-Before PATCHing an invoice/payment status or POSTing a review decision, GET the invoice and send its numeric `__v` as the `If-Match` header. Missing preconditions return HTTP 428; stale revisions return HTTP 409. Reload and review the new state before retrying. CORS permits this header. The supplied UI and seed helper send it; external clients must do so too. Verification/reprocess endpoints pin the server revision and reject overlapping processing mutations.
+Before PATCHing an invoice/payment status, DELETEing an invoice, or POSTing a review decision, GET the invoice and send its numeric `__v` as the `If-Match` header. Missing preconditions return HTTP 428; stale revisions return HTTP 409. Reload and review the new state before retrying. CORS permits this header. The supplied UI and seed helper send it; external clients must do so too. Verification/reprocess endpoints pin the server revision and reject overlapping processing mutations.
 
 Duplicate identity includes currency. A transactional identity lock serializes approvals for the same vendor/number/currency, including values within the duplicate amount tolerance. The unique approval index remains a second guard. Existing approval keys are retained: exact approved matches are checked from invoice fields independently of key format and of the fuzzy candidate cap. Approved invoices have a separate payment-status form; their extracted financial fields stay read-only.
 
@@ -44,7 +44,7 @@ Worked out from the brief (full reasoning in [QUESTIONS_AND_ASSUMPTIONS.md](QUES
 - What counts as a duplicate? I treat *same vendor + same normalised invoice number + same currency + same grand total* as an exact duplicate. If the matching invoice is approved or paid, approval is blocked; rejected invoices never block a new one.
 - When is a duplicate "exact" vs "possible"? Exact requires all three keys. A matching number with a different amount, or a matching vendor + amount with a different number, is *possible* and only warns.
 - What stops two clerks approving the same invoice at once? A partial unique index on `approvalKey` in MongoDB, so the second concurrent approval fails at the database level, not just in application code.
-- Who may do what? Clerks upload, review, correct, approve and reject. Admins additionally see audit logs and manage users/roles. The first account registered becomes the admin.
+- Who may do what? Clerks upload, review, correct, approve and reject. Admins additionally see audit logs, manage users/roles, and permanently delete invoices. The first account registered becomes the admin.
 - What does "null for missing" mean in the UI? The field is left empty with a "not found" state; the review form can fill it in, and the original value from extraction is preserved in history.
 
 Questions I would still put to a real AP team: tolerance windows for rounding (currently max(0.02 absolute, 0.1% relative)), whether a credit note can legitimately reuse an invoice number, which currency conversion policy applies when the invoice currency differs from the ledger currency, whether rejection requires a reason from a fixed list, and how long original documents must be retained.
@@ -157,6 +157,7 @@ Client: optional `VITE_API_URL` (defaults to the dev proxy).
 
 - First account registered through `/register` becomes the **admin**; later accounts are **clerks**. Public registration cannot choose a role.
 - Admins can change roles and deactivate users under **Settings**, and are the only ones who see **Audit logs**.
+- Admins can delete invoices from **Invoice history** or **Invoice review** after confirmation. The invoice is permanently removed, audit history is retained, and its document is queued for cleanup. Approved/paid invoices display an additional warning. See [Admin invoice deletion](docs/ADMIN_INVOICE_DELETION.md).
 - Sessions use an httpOnly cookie (`ig_session`); a bearer token is also accepted for API clients. Refreshing the page keeps you signed in.
 - Demo data (`npm run seed`): `admin@invoiceguard.dev` and `clerk@invoiceguard.dev`, password `Password123`. Change these before any real deployment.
 
@@ -170,6 +171,7 @@ Client: optional `VITE_API_URL` (defaults to the dev proxy).
 | `GET /api/invoices` | Search, filter, sort, paginate |
 | `GET /api/invoices/:id`, `/document`, `/audit` | Detail, authenticated document stream, audit trail |
 | `PATCH /api/invoices/:id` | Save corrections (re-runs verification + duplicates) |
+| `DELETE /api/invoices/:id` | Admin only: permanently delete with `If-Match`; retain audit history |
 | `POST /api/invoices/:id/review` | `approve`, `reject`, `request_correction` |
 | `POST /api/invoices/:id/reprocess`, `/verify`, `/check-duplicates` | Re-run pipeline steps |
 | `PATCH /api/invoices/:id/payment-status` | `unpaid` / `paid` / `unknown` |

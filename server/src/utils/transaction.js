@@ -62,7 +62,7 @@ export const transactionalHandler = (handler) => asyncHandler(async (req, res) =
 
 export const assertInvoiceVersion = (req, invoice) => {
   const supplied = req.headers['if-match'];
-  if (supplied === undefined && (req.method === 'PATCH' || req.body?.action)) {
+  if (supplied === undefined && (['PATCH', 'DELETE'].includes(req.method) || req.body?.action)) {
     throw new AppError('Reload the invoice and send its revision in If-Match.', 428, 'REVISION_REQUIRED');
   }
   if (supplied !== undefined && !/^(?:\d+|"\d+")$/.test(supplied)) {

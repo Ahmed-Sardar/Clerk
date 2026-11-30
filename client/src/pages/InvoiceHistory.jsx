@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Eye, Filter, Search, UploadCloud, X } from 'lucide-react';
 import api from '../api/client.js';
 import Pagination from '../components/Pagination.jsx';
+import DeleteInvoiceButton from '../components/DeleteInvoiceButton.jsx';
 import { DuplicateBadge, StatusBadge } from '../components/StatusBadge.jsx';
 import { EmptyState, ErrorState, SkeletonRows } from '../components/States.jsx';
 import { formatDate, formatMoney, timeAgo } from '../lib/format.js';
@@ -333,6 +334,7 @@ const InvoiceHistory = () => {
                         {timeAgo(invoice.createdAt)}
                       </td>
                       <td className="px-4 py-4 text-right">
+                        <div className="flex items-center justify-end gap-2">
                         <Link
                           to={`/invoices/${invoice._id}/review`}
                           className="btn btn-ghost btn-sm whitespace-nowrap"
@@ -340,6 +342,12 @@ const InvoiceHistory = () => {
                         >
                           <Eye className="h-3.5 w-3.5" /> Review
                         </Link>
+                        <DeleteInvoiceButton invoice={invoice} onDeleted={async () => {
+                          if (data.items.length === 1 && filters.page > 1) {
+                            setFilters(current => ({ ...current, page: current.page - 1 }));
+                          } else await load();
+                        }} />
+                        </div>
                       </td>
                     </tr>
                   ))}

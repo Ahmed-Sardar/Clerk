@@ -28,6 +28,7 @@ const RANGES = [
 
 const ACTION_LABELS = {
   INVOICE_UPLOADED: 'Invoice uploaded',
+  INVOICE_DELETED: 'Invoice deleted',
   INVOICE_EXTRACTED: 'AI extraction completed',
   INVOICE_EXTRACTION_FAILED: 'Extraction failed',
   INVOICE_VERIFIED: 'Verification completed',
