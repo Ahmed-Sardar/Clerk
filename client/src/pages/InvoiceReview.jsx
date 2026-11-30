@@ -38,11 +38,11 @@ const TABS = [
 ];
 
 const SEVERITY_STYLES = {
-  critical: 'badge-error text-white',
-  high: 'badge-warning text-white',
-  medium: 'badge-info text-white',
-  low: 'badge-ghost',
-  info: 'badge-ghost',
+  critical: 'border-red-200 bg-red-50 text-red-800',
+  high: 'border-amber-200 bg-amber-50 text-amber-900',
+  medium: 'border-sky-200 bg-sky-50 text-sky-800',
+  low: 'border-slate-200 bg-slate-100 text-slate-700',
+  info: 'border-slate-200 bg-slate-100 text-slate-700',
 };
 
 const numberOrNull = (value) => {
@@ -892,14 +892,14 @@ const InvoiceReview = () => {
             )}
 
             {tab === 'verification' && (
-              <div className="space-y-3">
-                <div className="rounded-lg border border-base-300 p-3">
-                  <div className="flex items-center justify-between text-sm">
+              <div className="space-y-4">
+                <div className="rounded-lg border border-base-300 p-4">
+                  <div className="flex flex-wrap items-start justify-between gap-3 text-sm">
                     <div>
                       <p className="font-semibold text-slate-900">
                         {invoice.verification?.passed ? 'All critical checks passed' : 'Critical checks failed'}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="mt-1 text-xs leading-5 text-slate-500">
                         Engine v{invoice.verification?.engineVersion || '1.0.0'} ·{' '}
                         {invoice.verification?.checks?.length || 0} checks ·{' '}
                         {invoice.verification?.verifiedAt ? formatDateTime(invoice.verification.verifiedAt) : 'not run'}
@@ -918,49 +918,49 @@ const InvoiceReview = () => {
                     value={invoice.verification?.score || 0}
                     max="100"
                   />
-                  <div className="mt-2 flex flex-wrap gap-2 text-xs">
-                    <span className="badge badge-ghost badge-sm">
+                  <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                    <span className="badge badge-ghost h-auto min-h-7 px-2.5 py-1 text-xs leading-4">
                       {invoice.verification?.criticalFailures || 0} critical
                     </span>
-                    <span className="badge badge-ghost badge-sm">
+                    <span className="badge badge-ghost h-auto min-h-7 px-2.5 py-1 text-xs leading-4">
                       {invoice.verification?.highFailures || 0} high
                     </span>
-                    <span className="badge badge-ghost badge-sm">
+                    <span className="badge badge-ghost h-auto min-h-7 px-2.5 py-1 text-xs leading-4">
                       {invoice.verification?.warnings || 0} total warnings
                     </span>
                     {invoice.verification?.lowConfidenceFields?.length > 0 && (
-                      <span className="badge badge-warning badge-sm text-white">
+                      <span className="badge badge-warning h-auto min-h-7 px-2.5 py-1 text-xs leading-4 text-white">
                         {invoice.verification.lowConfidenceFields.length} low-confidence fields
                       </span>
                     )}
                   </div>
                 </div>
 
-                <ul className="space-y-2">
+                <ul className="space-y-3">
                   {(invoice.verification?.checks || []).map((check) => (
                     <li
                       key={check.code}
-                      className={`rounded-lg border p-3 text-sm ${
+                      className={`rounded-lg border p-4 text-sm ${
                         check.passed ? 'border-base-300 bg-white' : 'border-error/30 bg-error/5'
                       }`}
                     >
-                      <div className="flex items-start gap-2">
+                      <div className="flex items-start gap-3">
                         {check.passed ? (
                           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                         ) : (
                           <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-error" />
                         )}
                         <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <p className="font-medium text-slate-800">{check.label}</p>
-                            <span className={`badge badge-xs ${SEVERITY_STYLES[check.severity] || 'badge-ghost'}`}>
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                            <p className="min-w-[8rem] flex-1 text-sm font-semibold leading-5 text-slate-800">{check.label}</p>
+                            <span className={`badge h-auto min-h-7 shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-semibold capitalize leading-4 ${SEVERITY_STYLES[check.severity] || 'badge-ghost'}`}>
                               {check.severity}
                             </span>
-                            <code className="text-[10px] text-slate-400">{check.code}</code>
+                            <code className="basis-full break-all text-[11px] leading-5 text-slate-500">{check.code}</code>
                           </div>
-                          <p className="mt-0.5 text-xs text-slate-600">{check.message}</p>
+                          <p className="mt-2 text-sm leading-6 text-slate-600">{check.message}</p>
                           {(check.expected !== null || check.actual !== null) && !check.passed && (
-                            <p className="mt-1 text-[11px] text-slate-500">
+                            <p className="mt-2 break-words text-xs leading-5 text-slate-500">
                               Expected: <strong>{String(check.expected ?? '—')}</strong> · Found:{' '}
                               <strong>{String(check.actual ?? '—')}</strong>
                             </p>
