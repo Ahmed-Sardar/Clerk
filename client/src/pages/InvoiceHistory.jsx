@@ -1,3 +1,4 @@
+import './WorkspaceTables.css';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Eye, Filter, Search, UploadCloud, X } from 'lucide-react';
@@ -105,7 +106,7 @@ const InvoiceHistory = () => {
   ].filter(Boolean).length;
 
   return (
-    <div className="min-w-0 space-y-6 [&_.badge]:h-auto [&_.badge]:min-h-6 [&_.badge]:px-2.5 [&_.badge]:py-1 [&_.badge]:leading-4">
+    <div className="workspace-data min-w-0 space-y-6 [&_.badge]:h-auto [&_.badge]:min-h-6 [&_.badge]:px-2.5 [&_.badge]:py-1 [&_.badge]:leading-4">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">Invoice history</h2>
@@ -273,7 +274,7 @@ const InvoiceHistory = () => {
         {!loading && data.items.length > 0 && (
           <>
             <div className="overflow-x-auto pb-2">
-              <table className="table w-full min-w-[1280px] text-sm [&_td]:align-middle [&_th]:whitespace-nowrap">
+              <table className="workspace-table table w-full min-w-[1440px] text-sm [&_td]:align-middle [&_th]:whitespace-nowrap">
                 <thead>
                   <tr className="border-b border-base-300 bg-base-200/50">
                     <th className="table-cell-head">Invoice</th>
@@ -291,7 +292,7 @@ const InvoiceHistory = () => {
                   {data.items.map((invoice) => (
                     <tr key={invoice._id} className="hover:bg-base-200/60">
                       <td className="px-4 py-4">
-                        <p className="text-sm font-medium text-slate-900">
+                        <p className="text-sm font-semibold text-slate-900">
                           {invoice.invoiceNumber || '(no number)'}
                         </p>
                         <p className="mt-1 max-w-[12rem] truncate text-xs leading-5 text-slate-500">
@@ -299,13 +300,13 @@ const InvoiceHistory = () => {
                         </p>
                       </td>
                       <td className="max-w-[12rem] px-4 py-4">
-                        <p className="truncate text-sm text-slate-700">{invoice.vendor?.name || '—'}</p>
+                        <p className="truncate text-sm font-medium text-slate-700">{invoice.vendor?.name || '—'}</p>
                         <p className="mt-1 text-xs leading-5 text-slate-500">{invoice.currency || '—'}</p>
                       </td>
                       <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-600">
                         {formatDate(invoice.invoiceDate)}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-4 text-sm font-medium text-slate-900">
+                      <td className="whitespace-nowrap px-4 py-4 text-sm font-semibold text-slate-900">
                         {formatMoney(invoice.grandTotal, invoice.currency)}
                       </td>
                       <td className="px-4 py-4">

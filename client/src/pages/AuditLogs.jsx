@@ -1,3 +1,4 @@
+import './WorkspaceTables.css';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { RefreshCw, ScrollText, Search, X } from 'lucide-react';
@@ -75,8 +76,8 @@ const AuditLogs = () => {
   const update = (patch) => setFilters((current) => ({ ...current, page: 1, ...patch }));
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="workspace-data min-w-0 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">Audit logs</h2>
           <p className="text-sm text-slate-600">
@@ -88,21 +89,21 @@ const AuditLogs = () => {
         </button>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="app-card p-4">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="app-card p-4 sm:p-5">
           <p className="stat-label">Total entries</p>
           <p className="mt-1 text-2xl font-semibold text-slate-900">{stats?.total ?? '—'}</p>
         </div>
         {(stats?.byAction || []).slice(0, 3).map((entry) => (
-          <div key={entry.action} className="app-card p-4">
+          <div key={entry.action} className="app-card p-4 sm:p-5">
             <p className="stat-label truncate">{entry.action.replace(/_/g, ' ').toLowerCase()}</p>
             <p className="mt-1 text-2xl font-semibold text-slate-900">{entry.count}</p>
           </div>
         ))}
       </div>
 
-      <div className="app-card p-4">
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+      <div className="app-card p-4 sm:p-5">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
@@ -154,7 +155,7 @@ const AuditLogs = () => {
             aria-label="To date"
           />
         </div>
-        <div className="mt-2 flex justify-end">
+        <div className="mt-4 flex justify-end">
           <button
             type="button"
             className="btn btn-ghost btn-sm"
@@ -193,7 +194,7 @@ const AuditLogs = () => {
         {!loading && items.length > 0 && (
           <>
             <div className="overflow-x-auto">
-              <table className="table table-sm">
+              <table className="workspace-table table w-full min-w-[1120px] text-sm">
                 <thead>
                   <tr className="border-b border-base-300 bg-base-200/50">
                     <th className="table-cell-head">When</th>
@@ -207,22 +208,22 @@ const AuditLogs = () => {
                 <tbody>
                   {items.map((log) => (
                     <tr key={log._id} className="hover:bg-base-200/60">
-                      <td className="whitespace-nowrap px-4 py-2 text-xs text-slate-600">
+                      <td className="whitespace-nowrap px-4 py-4 text-xs text-slate-600">
                         {formatDateTime(log.createdAt)}
                       </td>
-                      <td className="px-4 py-2">
-                        <span className={`badge badge-sm ${ACTION_TONES[log.action] || 'badge-ghost'}`}>
-                          {log.action}
+                      <td className="px-4 py-4">
+                        <span className={`badge h-auto min-h-7 max-w-[220px] whitespace-normal rounded-md px-2.5 py-1 text-xs font-semibold capitalize leading-5 ${ACTION_TONES[log.action] || 'badge-ghost'}`}>
+                          {log.action.replace(/_/g, ' ').toLowerCase()}
                         </span>
                       </td>
-                      <td className="max-w-[24rem] px-4 py-2 text-sm text-slate-700">
-                        <span className="line-clamp-2">{log.description}</span>
+                      <td className="min-w-[280px] max-w-[28rem] px-4 py-4 text-sm text-slate-700">
+                        <span className="line-clamp-3">{log.description}</span>
                       </td>
-                      <td className="px-4 py-2 text-sm text-slate-700">
-                        <p>{log.actorName}</p>
-                        <p className="text-[11px] text-slate-500">{log.actorRole || '—'}</p>
+                      <td className="px-4 py-4 text-sm text-slate-700">
+                        <p className="font-semibold text-slate-800">{log.actorName}</p>
+                        <p className="mt-1 text-xs capitalize text-slate-500">{log.actorRole || '—'}</p>
                       </td>
-                      <td className="px-4 py-2 text-xs">
+                      <td className="px-4 py-4 text-xs">
                         {log.action === 'INVOICE_DELETED' ? (
                           <span>{log.invoiceNumber || 'Deleted invoice'}</span>
                         ) : log.invoice ? (
@@ -236,7 +237,7 @@ const AuditLogs = () => {
                           '—'
                         )}
                       </td>
-                      <td className="px-4 py-2 font-mono text-[11px] text-slate-500">{log.ip || '—'}</td>
+                      <td className="px-4 py-4 font-mono text-xs text-slate-500">{log.ip || '—'}</td>
                     </tr>
                   ))}
                 </tbody>

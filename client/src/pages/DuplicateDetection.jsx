@@ -1,3 +1,4 @@
+import './WorkspaceTables.css';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CopyCheck, RefreshCw, ShieldAlert } from 'lucide-react';
@@ -58,7 +59,7 @@ const DuplicateDetection = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="workspace-data space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">Duplicate detection</h2>
@@ -145,18 +146,16 @@ const DuplicateDetection = () => {
         {!loading && items.length > 0 && (
           <>
             <div className="overflow-x-auto" role="region" aria-label="Duplicate invoices" tabIndex={0}>
-              <table className="table w-full min-w-[1040px] table-fixed text-sm [&_td]:align-top [&_th]:px-3">
+              <table className="workspace-table table w-full min-w-[1040px] table-fixed text-sm [&_td]:align-top [&_th]:px-3">
                 <colgroup>
-                  {[14, 12, 8, 10, 11, 20, 13, 12].map((width, index) => (
+                  {[24, 13, 12, 22, 17, 12].map((width, index) => (
                     <col key={index} style={{ width: `${width}%` }} />
                   ))}
                 </colgroup>
                 <thead>
                   <tr className="border-b border-base-300 bg-base-200/50">
                     <th className="table-cell-head">Invoice</th>
-                    <th className="table-cell-head">Vendor</th>
-                    <th className="table-cell-head">Amount</th>
-                    <th className="table-cell-head">Date</th>
+                    <th className="table-cell-head">Amount / date</th>
                     <th className="table-cell-head">Classification</th>
                     <th className="table-cell-head">Matches</th>
                     <th className="table-cell-head">Status</th>
@@ -169,22 +168,20 @@ const DuplicateDetection = () => {
                     return (
                       <tr key={invoice._id} className="hover:bg-base-200/60">
                         <td className="px-3 py-5">
-                          <p className="break-words text-sm font-medium leading-5 text-slate-900">
+                          <p className="break-words text-sm font-semibold leading-6 text-slate-900">
                             {invoice.invoiceNumber || '(no number)'}
+                          </p>
+                          <p className="mt-1 line-clamp-2 text-sm leading-6 text-slate-700">
+                            {invoice.vendor?.name || '—'}
                           </p>
                           <p className="mt-1 max-w-[12rem] truncate text-xs text-slate-500">
                             {invoice.document?.originalName}
                           </p>
                           <p className="mt-1 text-xs text-slate-500">{timeAgo(invoice.createdAt)}</p>
                         </td>
-                        <td className="px-3 py-5 text-sm leading-5 text-slate-700">
-                          <span className="line-clamp-2">{invoice.vendor?.name || '—'}</span>
-                        </td>
-                        <td className="whitespace-nowrap px-3 py-5 text-sm font-medium text-slate-900">
+                        <td className="whitespace-nowrap px-3 py-5 text-sm font-semibold tabular-nums text-slate-900">
                           {formatMoney(invoice.grandTotal, invoice.currency)}
-                        </td>
-                        <td className="whitespace-nowrap px-3 py-5 text-sm text-slate-600">
-                          {formatDate(invoice.invoiceDate)}
+                          <p className="mt-1 text-xs font-normal text-slate-500">{formatDate(invoice.invoiceDate)}</p>
                         </td>
                         <td className="px-3 py-5">
                           <div className="flex flex-col items-start gap-2">
@@ -202,10 +199,10 @@ const DuplicateDetection = () => {
                             )}
                           </div>
                         </td>
-                        <td className="px-3 py-5 text-xs leading-5 text-slate-600">
+                        <td className="px-3 py-5 text-sm leading-6 text-slate-600">
                           {topMatch ? (
                             <div className="space-y-1.5">
-                              <p className="break-words font-medium text-slate-800">
+                              <p className="break-words text-sm font-semibold text-slate-800">
                                 {topMatch.invoiceNumber || '(no number)'}
                               </p>
                               <p className="text-xs text-slate-500">
