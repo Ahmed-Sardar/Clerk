@@ -1,4 +1,3 @@
-import fs from 'node:fs';
 import { Invoice } from '../models/Invoice.js';
 import { AuditLog } from '../models/AuditLog.js';
 import { AppError, asyncHandler } from '../utils/AppError.js';
@@ -11,7 +10,7 @@ import {
   revalidateInvoice,
 } from '../services/extraction/invoiceProcessing.js';
 import { criticalCheckFailures } from '../services/verification/verifyInvoice.js';
-import { createStoredReadStream, resolveStoredPath } from '../utils/fileStorage.js';
+import { createStoredReadStream, statStoredFile } from '../utils/fileStorage.js';
 import { escapeRegex, formatDateOnly } from '../utils/normalize.js';
 import { transactionalHandler, assertInvoiceVersion } from '../utils/transaction.js';
 import { lockInvoiceIdentity } from '../services/duplicate/duplicateService.js';
@@ -76,7 +75,7 @@ export const uploadInvoices = transactionalHandler(async (req, res) => {
   for (const file of files) {
     const invoice = await Invoice.create({
       document: {
-        storageKey: file.filename,
+        storageKey: file.storageKey,
         originalName: file.originalname,
         mimeType: file.mimetype,
         size: file.size,
@@ -151,17 +150,12 @@ export const getInvoice = asyncHandler(async (req, res) => {
   return sendSuccess(res, { data: mapInvoice(invoice) });
 });
 
-export const getInvoiceDocument = asyncHandler(async (req, res) => {
+export const getInvoiceDocument = asyncHandler(async (req, res, next) => {
   const invoice = await Invoice.findById(req.params.id).select('+document.storageKey');
   if (!invoice) throw AppError.notFound('Invoice not found.');
 
-  let absolutePath;
-  try {
-    absolutePath = resolveStoredPath(invoice.document.storageKey);
-  } catch {
-    throw AppError.notFound('The stored document reference is invalid.');
-  }
-  if (!fs.existsSync(absolutePath)) {
+  const stored = await statStoredFile(invoice.document.storageKey);
+  if (!stored) {
     throw AppError.notFound('The original document is no longer available on the server.');
   }
 
@@ -169,7 +163,7 @@ export const getInvoiceDocument = asyncHandler(async (req, res) => {
   const download = req.query.download === '1';
 
   res.setHeader('Content-Type', invoice.document.mimeType);
-  res.setHeader('Content-Length', invoice.document.size);
+  res.setHeader('Content-Length', stored.size);
   res.setHeader(
     'Content-Disposition',
     `${download ? 'attachment' : 'inline'}; filename="${safeName}"`
@@ -179,9 +173,15 @@ export const getInvoiceDocument = asyncHandler(async (req, res) => {
   res.setHeader('Content-Security-Policy', "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'");
 
   const stream = createStoredReadStream(invoice.document.storageKey);
-  stream.on('error', () => {
-    if (!res.headersSent) res.status(500).end();
+  stream.on('error', (error) => {
+    if (res.headersSent) res.destroy(error);
+    else {
+      res.removeHeader('Content-Length');
+      res.removeHeader('Content-Disposition');
+      next(error);
+    }
   });
+  res.once('close', () => stream.destroy());
   stream.pipe(res);
 });
 

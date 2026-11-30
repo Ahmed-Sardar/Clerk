@@ -2,10 +2,40 @@ import fs from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import mongoose from 'mongoose';
+import { pipeline } from 'node:stream/promises';
 import { env } from '../config/env.js';
 
-export const UPLOAD_DIR = path.join(env.storageDir, 'uploads');
-export const OCR_CACHE_DIR = path.join(env.storageDir, 'ocr');
+export const UPLOAD_DIR = path.join(env.tempDir, 'uploads');
+export const OCR_CACHE_DIR = path.join(env.tempDir, 'ocr');
+export const GRIDFS_BUCKET = 'invoiceDocuments';
+const LEGACY_UPLOAD_DIR = path.join(env.storageDir, 'uploads');
+
+const bucket = () => new mongoose.mongo.GridFSBucket(mongoose.connection.db, {
+  bucketName: GRIDFS_BUCKET,
+  writeConcern: { w: 'majority' },
+});
+
+const gridId = (key) => {
+  if (typeof key !== 'string') throw new Error('Invalid storage key');
+  if (!key.startsWith('gridfs:')) return null;
+  if (!/^gridfs:[a-f0-9]{24}$/.test(key)) throw new Error('Invalid GridFS storage key');
+  return new mongoose.mongo.ObjectId(key.slice(7));
+};
+
+/** Persist before the invoice transaction: GridFS does not support transactions. */
+export const persistUploadedFile = async (file) => {
+  const id = new mongoose.mongo.ObjectId();
+  // Set before streaming so failed/partial uploads can be cleaned up as well.
+  file.storageKey = `gridfs:${id.toHexString()}`;
+  const upload = bucket().openUploadStreamWithId(id, file.filename, {
+    metadata: { mimeType: file.mimetype },
+  });
+  // Construct the destination first: if it throws, no unhandled source stream
+  // should be left opening a temporary file that cleanup is about to remove.
+  await pipeline(createReadStream(file.path), upload);
+  return file.storageKey;
+};
 
 export const ensureStorage = async () => {
   await fs.mkdir(UPLOAD_DIR, { recursive: true });
@@ -31,31 +61,57 @@ export const resolveStoredPath = (storageKey) => {
     throw new Error('Invalid storage key');
   }
   const base = path.basename(storageKey);
-  if (base !== storageKey) throw new Error('Invalid storage key');
-  const resolved = path.join(UPLOAD_DIR, base);
-  if (!resolved.startsWith(UPLOAD_DIR)) throw new Error('Invalid storage key');
+  if (gridId(storageKey) || base !== storageKey || /[\\/:]/.test(storageKey) || base === '.' || base === '..') {
+    throw new Error('Invalid local storage key');
+  }
+  const resolved = path.join(LEGACY_UPLOAD_DIR, base);
+  if (!resolved.startsWith(`${LEGACY_UPLOAD_DIR}${path.sep}`)) throw new Error('Invalid storage key');
   return resolved;
 };
 
 export const statStoredFile = async (storageKey) => {
+  const id = gridId(storageKey);
+  if (id) {
+    const file = await bucket().find({ _id: id }).next();
+    return file ? { size: file.length } : null;
+  }
   try {
     return await fs.stat(resolveStoredPath(storageKey));
-  } catch {
-    return null;
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
   }
 };
 
-export const readStoredFile = (storageKey) => fs.readFile(resolveStoredPath(storageKey));
+export const readStoredFile = async (storageKey) => {
+  if (!gridId(storageKey)) return fs.readFile(resolveStoredPath(storageKey));
+  const chunks = [];
+  for await (const chunk of createStoredReadStream(storageKey)) chunks.push(chunk);
+  return Buffer.concat(chunks);
+};
 
-export const createStoredReadStream = (storageKey) =>
-  createReadStream(resolveStoredPath(storageKey));
+export const createStoredReadStream = (storageKey) => {
+  const id = gridId(storageKey);
+  return id ? bucket().openDownloadStream(id) : createReadStream(resolveStoredPath(storageKey));
+};
 
 export const deleteStoredFile = async (storageKey) => {
+  const id = gridId(storageKey);
+  if (id) {
+    // Explicit cleanup also handles partially written files without a files entry.
+    await bucket().delete(id).catch(async (error) => {
+      const exists = await bucket().find({ _id: id }).next();
+      if (exists) throw error;
+      await mongoose.connection.db.collection(`${GRIDFS_BUCKET}.chunks`).deleteMany({ files_id: id });
+    });
+    return true;
+  }
   try {
     await fs.unlink(resolveStoredPath(storageKey));
     return true;
-  } catch {
-    return false;
+  } catch (error) {
+    if (error.code === 'ENOENT') return false;
+    throw error;
   }
 };
 

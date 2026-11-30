@@ -8,7 +8,10 @@ import {
   buildStorageKey,
   ensureStorage,
   verifyUploadedFile,
+  persistUploadedFile,
+  deleteStoredFile,
 } from '../utils/fileStorage.js';
+import { logger } from '../utils/logger.js';
 
 const storage = multer.diskStorage({
   destination: async (_req, _file, cb) => {
@@ -69,14 +72,27 @@ export const validateUploadedFiles = async (req, _res, next) => {
       }
       file.detectedKind = result.kind;
     }
+    // Validate the whole batch before persisting anything. Do not acknowledge
+    // uploads until all original bytes are durably stored in MongoDB.
+    for (const file of files) {
+      await persistUploadedFile(file);
+      await fs.unlink(file.path);
+    }
     req.uploadedFiles = files;
     return next();
   } catch (error) {
-    await Promise.all(files.map((file) => fs.unlink(file.path).catch(() => {})));
+    await removeUploadedFiles(files);
     return next(error);
   }
 };
 
 export const removeUploadedFiles = async (files = []) => {
-  await Promise.all(files.map((file) => fs.unlink(file.path).catch(() => {})));
+  await Promise.all(files.map(async (file) => {
+    await fs.unlink(file.path).catch(() => {});
+    if (file.storageKey) {
+      await deleteStoredFile(file.storageKey).catch((error) => {
+        logger.error('Failed to clean up uncommitted document', { error: error.message });
+      });
+    }
+  }));
 };

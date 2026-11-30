@@ -14,7 +14,8 @@
     "test": "node --test --test-concurrency=1 tests/api.test.js",
     "test:providers": "node --test tests/gemini-provider.test.js",
     "test:security": "node --test --test-concurrency=1 tests/security.test.js",
-    "test:all": "node --test --test-concurrency=1 tests/api.test.js tests/gemini-provider.test.js tests/security.test.js",
+    "test:all": "node --test --test-concurrency=1 tests/api.test.js tests/gemini-provider.test.js tests/security.test.js tests/gridfs.test.js",
+    "test:storage": "node --test --test-concurrency=1 tests/gridfs.test.js",
     "fixtures": "node scripts/generate-fixtures.js",
     "seed": "node scripts/seed-demo.mjs",
     "env:init": "node scripts/bootstrap-env.mjs"

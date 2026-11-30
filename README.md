@@ -55,7 +55,7 @@ Questions I would still put to a real AP team: tolerance windows for rounding (c
 - **Single currency per invoice.** Totals are compared in the invoice currency; no FX conversion. Dashboard totals are labelled "mixed currency" and shown per invoice.
 - **Invoice number is the identity key**, with vendor and amount. Vendors are normalised (legal suffixes, punctuation and case removed) before comparison; invoice numbers are normalised to uppercase alphanumerics.
 - **Payment status is a separate axis** from review status: `unpaid`, `paid`, `unknown`, maintained by a PATCH endpoint (admin/clerk).
-- **Local disk for uploaded files**, outside the web root, served only through an authenticated endpoint.
+- **MongoDB GridFS for original documents**, served only through an authenticated endpoint. Local temporary files are used for upload staging and OCR.
 - **A fallback parser is better than a broken pipeline.** If no Gemini key is configured, the deterministic parser runs and every invoice is labelled with a warning saying so. Real Gemini extraction has now passed the fixture set; see [PRE_DEPLOYMENT_REPORT.md](PRE_DEPLOYMENT_REPORT.md).
 
 ## 4. What I built and how to run it
@@ -89,7 +89,7 @@ ClerkProject/
 │   ├── src/controllers/, src/routes/
 │   ├── scripts/             bootstrap-env, generate-fixtures, seed-demo, debug helpers
 │   ├── tests/               integration suite + generated fixtures
-│   └── storage/             uploads and OCR cache (gitignored)
+│   └── storage/             legacy local documents (gitignored)
 └── docs/screenshots/        screenshots referenced by the reports
 ```
 
@@ -148,6 +148,8 @@ All server variables live in `server/.env`; the file was extended, never replace
 | `AI_PROVIDER` | `auto` (default), `gemini` or `heuristic` |
 | `MAX_UPLOAD_MB` | Upload limit, default 10 |
 | `OCR_ENABLED` | Turn OCR off to speed up text-based PDFs only |
+| `TEMP_DIR` | Optional disposable upload/OCR directory; defaults to the OS temp directory |
+| `STORAGE_DIR` | Legacy local document directory only; not used for new uploads |
 
 Client: optional `VITE_API_URL` (defaults to the dev proxy).
 
@@ -188,7 +190,7 @@ Required fields: vendor name, invoice number, invoice date, grand total (critica
 ### Deployment
 
 - **Client → Vercel.** Root `client/`, build `npm run build`, output `dist`, `VITE_API_URL=https://<api-host>/api`. `client/vercel.json` already contains the SPA rewrite so deep links work.
-- **API → Render.** Root `server/`, build `npm install`, start `npm start`, health check `/api`, Node 22.13+. Set every variable from the table above, add the Vercel origin to `EXTRA_ORIGINS`, and note that production cookies are `SameSite=None; Secure`, so the client must be served over HTTPS. Uploads live on local disk: use a persistent disk mount and set `STORAGE_DIR` to it, or swap `fileStorage.js` for object storage.
+- **API → Render.** Root `server/`, build `npm ci`, start `npm start`, health check `/api/health`, Node 22.13+. Set the required server variables above and set `CLIENT_URL` to the Vercel origin. Production cookies are `SameSite=None; Secure`, so the client must use HTTPS. New original documents are stored in MongoDB GridFS; a Render persistent disk is not required. Remove `STORAGE_DIR=/var/data` if no legacy disk is being used. Optional `TEMP_DIR=/tmp/invoiceguard` holds disposable staging files and the OCR cache. See [GRIDFS_STORAGE.md](docs/GRIDFS_STORAGE.md) for rollout and recovery instructions.
 - MongoDB Atlas: keep `MONGO_DB_NAME=invoiceguard`; the API refuses to start without a connection string or a 32+ character `JWT_SECRET`.
 
 ## 5. How I checked it works
@@ -205,7 +207,7 @@ Documented honestly in [AI_USAGE.md](AI_USAGE.md): AI assistance was used to sca
 ## 7. What I'd do next with more time
 
 - Expand the real Gemini evaluation beyond synthetic fixtures and calibrate field confidence.
-- Replace local disk with S3/R2 and stream large PDFs instead of loading them in memory.
+- Consider S3/R2 for larger storage needs, and stream large PDFs through extraction instead of loading them in memory.
 - Background jobs (BullMQ/queue) for OCR so the upload request returns immediately.
 - Vendor master data and PO matching (three-way match) with tolerances per vendor.
 - Retention policy, soft delete and export (CSV/XLSX) for the audit log.

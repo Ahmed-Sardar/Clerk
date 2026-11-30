@@ -1,4 +1,5 @@
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
@@ -74,6 +75,10 @@ export const env = {
   storageDir: process.env.STORAGE_DIR
     ? path.resolve(SERVER_ROOT, process.env.STORAGE_DIR)
     : path.join(SERVER_ROOT, 'storage'),
+  // Disposable staging/OCR files only. Original documents are stored in GridFS.
+  tempDir: required('TEMP_DIR')
+    ? path.resolve(SERVER_ROOT, required('TEMP_DIR'))
+    : path.join(os.tmpdir(), 'invoiceguard'),
   rateLimitWindowMs: Number(process.env.RATE_LIMIT_WINDOW_MS || 15 * 60 * 1000),
   rateLimitMax: Number(process.env.RATE_LIMIT_MAX || 600),
   authRateLimitMax: Number(process.env.AUTH_RATE_LIMIT_MAX || 40),

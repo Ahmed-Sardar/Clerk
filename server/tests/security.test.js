@@ -287,7 +287,9 @@ test('upgraded PDF renderer can process an image-only scanned PDF through OCR', 
   doc.on('data', chunk => chunks.push(chunk));
   const completed = new Promise(resolve => doc.on('end', resolve));
   doc.image(path.join(import.meta.dirname, 'fixtures/scanned-invoice-sunrise.jpg'), 20, 20, { width: 550 });
-  doc.end(); await completed; await fs.writeFile(resolveStoredPath(storageKey), Buffer.concat(chunks));
+  doc.end(); await completed;
+  await fs.mkdir(path.dirname(resolveStoredPath(storageKey)), { recursive: true });
+  await fs.writeFile(resolveStoredPath(storageKey), Buffer.concat(chunks));
   try {
     const content = await extractDocumentContent({ storageKey, kind: 'pdf', mimeType: 'application/pdf' });
     assert.equal(content.ocrUsed, true); assert.match(content.text, /Sunrise/i); assert.equal(content.pageCount, 1);
