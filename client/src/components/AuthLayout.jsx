@@ -1,6 +1,7 @@
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import './AuthLayout.css';
+import { useUserColour } from '../theme/userColour.js';
 
 const FEATURES = [
   'Gemini-powered structured extraction with per-field confidence',
@@ -9,8 +10,10 @@ const FEATURES = [
   'Full audit trail of uploads, corrections and decisions',
 ];
 
-const AuthLayout = ({ children, title, subtitle, footer }) => (
-  <div className="auth-screen grid min-h-screen lg:grid-cols-2">
+const AuthLayout = ({ children, title, subtitle, footer }) => {
+  const { style } = useUserColour();
+  return (
+  <div className="auth-screen user-colour-theme grid min-h-screen lg:grid-cols-2" style={style}>
     <div className="auth-brand hidden flex-col justify-between bg-navy-900 p-10 text-white lg:flex">
       <div className="flex items-center gap-3">
         <div className="rounded-xl bg-white/10 p-2.5">
@@ -69,6 +72,7 @@ const AuthLayout = ({ children, title, subtitle, footer }) => (
       </div>
     </div>
   </div>
-);
+  );
+};
 
 export default AuthLayout;
