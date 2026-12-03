@@ -16,8 +16,9 @@ import {
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { RoleBadge } from './StatusBadge.jsx';
+import AppearanceDrawer from './AppearanceDrawer.jsx';
 import SidebarColourPicker from './SidebarColourPicker.jsx';
-import { useUserColour } from '../theme/userColour.js';
+import { useAppearance } from '../context/AppearanceContext.jsx';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -93,7 +94,7 @@ const SidebarContent = ({ onNavigate }) => {
             <p className="truncate text-[11px] text-navy-200">{user?.email}</p>
           </div>
         </div>
-        <div className="mb-3">
+        <div className="sidebar-role-badge mb-3">
           <RoleBadge role={user?.role} />
         </div>
         <button
@@ -112,7 +113,7 @@ const Layout = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const { user } = useAuth();
-  const { style } = useUserColour(user);
+  const { vars } = useAppearance();
 
   useEffect(() => {
     setMobileOpen(false);
@@ -125,7 +126,7 @@ const Layout = () => {
     (location.pathname.startsWith('/invoices/') ? 'Invoice review' : 'InvoiceGuard');
 
   return (
-    <div className="min-h-screen bg-base-200" style={style}>
+    <div className="min-h-screen bg-base-200" style={vars}>
       <aside className="user-colour-sidebar fixed inset-y-0 left-0 z-30 hidden w-64 bg-navy-900 lg:block">
         <SidebarContent />
       </aside>
@@ -186,6 +187,7 @@ const Layout = () => {
           <Outlet />
         </main>
       </div>
+      <AppearanceDrawer />
     </div>
   );
 };
