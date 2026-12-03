@@ -12,14 +12,17 @@
 .appearance-root .appearance-drawer { transition: transform .25s ease, opacity .25s ease; }
 .appearance-root .appearance-backdrop { transition: opacity .2s ease; }
 .appearance-root .appearance-drawer button[aria-pressed='true'] { border-color: var(--appearance-accent); box-shadow: 0 0 0 2px var(--appearance-accent-soft); }
+.appearance-root .user-colour-sidebar button { color: var(--user-on-colour, #fff); }
+.appearance-root .user-colour-sidebar .sidebar-role-badge .badge { background: var(--appearance-accent) !important; border-color: color-mix(in srgb, var(--appearance-accent-contrast) 40%, transparent) !important; color: var(--appearance-accent-contrast) !important; }
+.appearance-root .user-colour-sidebar > div > button { border-color: color-mix(in srgb, var(--appearance-accent-contrast) 35%, transparent); color: var(--appearance-accent-contrast); }
 .appearance-root.sidebar-light .user-colour-sidebar { background: #f8fafc !important; color: #1f2937 !important; }
 .appearance-root.sidebar-light .user-colour-sidebar .text-white, .appearance-root.sidebar-light .user-colour-sidebar .text-navy-100, .appearance-root.sidebar-light .user-colour-sidebar .text-navy-200 { color: #334155 !important; }
 .appearance-root.sidebar-light .user-colour-sidebar nav a[aria-current='page'] { background: var(--appearance-accent); color: var(--appearance-accent-contrast); }
 .appearance-root.sidebar-plain .user-colour-sidebar { background: #fff !important; color: #334155 !important; border-right: 1px solid #e2e8f0; }
 .appearance-root.sidebar-plain .user-colour-sidebar .text-white, .appearance-root.sidebar-plain .user-colour-sidebar .text-navy-100, .appearance-root.sidebar-plain .user-colour-sidebar .text-navy-200 { color: #334155 !important; }
 .appearance-root.sidebar-plain .user-colour-sidebar nav a[aria-current='page'] { background: var(--appearance-accent-soft); color: var(--appearance-accent); }
-.appearance-root.sidebar-system .user-colour-sidebar { background: #f8fafc !important; color: #334155 !important; }
-@media (prefers-color-scheme: dark) { .appearance-root.sidebar-system .user-colour-sidebar { background: #111827 !important; color: #f8fafc !important; } }
+.appearance-root.sidebar-system .user-colour-sidebar { background: var(--appearance-accent) !important; color: var(--appearance-accent-contrast) !important; }
+.appearance-root.sidebar-system .user-colour-sidebar .text-white, .appearance-root.sidebar-system .user-colour-sidebar .text-navy-100, .appearance-root.sidebar-system .user-colour-sidebar .text-navy-200 { color: var(--appearance-accent-contrast) !important; }
 .appearance-root.rail-deep .user-colour-sidebar { filter: saturate(.8) brightness(.82); }
 .appearance-root.rail-plain .user-colour-sidebar { background: #1f2937 !important; }
 @media (prefers-reduced-motion: reduce) { .appearance-root .appearance-drawer, .appearance-root .appearance-backdrop { transition: none; } }
