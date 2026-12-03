@@ -18,6 +18,7 @@
 .appearance-root.sidebar-light .user-colour-sidebar { background: #f8fafc !important; color: #1f2937 !important; }
 .appearance-root.sidebar-light .user-colour-sidebar .text-white, .appearance-root.sidebar-light .user-colour-sidebar .text-navy-100, .appearance-root.sidebar-light .user-colour-sidebar .text-navy-200 { color: #334155 !important; }
 .appearance-root.sidebar-light .user-colour-sidebar nav a[aria-current='page'] { background: var(--appearance-accent); color: var(--appearance-accent-contrast); }
+.appearance-root.sidebar-light .user-colour-sidebar > div > button, .appearance-root.sidebar-plain .user-colour-sidebar > div > button { color: #334155 !important; border-color: #cbd5e1 !important; }
 .appearance-root.sidebar-plain .user-colour-sidebar { background: #fff !important; color: #334155 !important; border-right: 1px solid #e2e8f0; }
 .appearance-root.sidebar-plain .user-colour-sidebar .text-white, .appearance-root.sidebar-plain .user-colour-sidebar .text-navy-100, .appearance-root.sidebar-plain .user-colour-sidebar .text-navy-200 { color: #334155 !important; }
 .appearance-root.sidebar-plain .user-colour-sidebar nav a[aria-current='page'] { background: var(--appearance-accent-soft); color: var(--appearance-accent); }
