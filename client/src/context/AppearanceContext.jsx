@@ -21,7 +21,8 @@ export const AppearanceProvider = ({ user, children }) => {
   const setSetting = (key, value) => setSettings((current) => ({ ...current, [key]: value }));
   const reset = () => setSettings(DEFAULTS);
   const color = settings.theme === 'custom' ? settings.customColor : THEMES[settings.theme] || THEMES['brand-green'];
-  const vars = useMemo(() => ({ '--appearance-accent': color, '--appearance-accent-contrast': contrast(color), '--appearance-accent-soft': `${color}1c` }), [color]);
+  const sidebarColor = settings.sidebar === 'light' ? '#f8fafc' : settings.sidebar === 'plain' ? '#ffffff' : color;
+  const vars = useMemo(() => ({ '--appearance-accent': color, '--appearance-accent-contrast': contrast(color), '--appearance-accent-soft': `${color}1c`, '--appearance-sidebar-color': sidebarColor, '--appearance-sidebar-contrast': contrast(sidebarColor) }), [color, sidebarColor]);
   const value = useMemo(() => ({ settings, setSetting, reset, open, setOpen, vars, color }), [settings, open, vars, color]);
   return <AppearanceContext.Provider value={value}><div className={`appearance-root density-${settings.density} rail-${settings.rail} sidebar-${settings.sidebar} shape-${settings.shape} tint-${settings.tint}`} style={vars}>{children}</div></AppearanceContext.Provider>;
 };

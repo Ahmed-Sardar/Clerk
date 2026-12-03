@@ -13,7 +13,7 @@
 .appearance-root .appearance-backdrop { transition: opacity .2s ease; }
 .appearance-root .appearance-drawer button[aria-pressed='true'] { border-color: var(--appearance-accent); box-shadow: 0 0 0 2px var(--appearance-accent-soft); }
 .appearance-root .user-colour-sidebar button { color: var(--user-on-colour, #fff); }
-.appearance-root .user-colour-sidebar .sidebar-role-badge .badge { background: var(--appearance-accent) !important; border-color: color-mix(in srgb, var(--appearance-accent-contrast) 40%, transparent) !important; color: var(--appearance-accent-contrast) !important; }
+.appearance-root .user-colour-sidebar .sidebar-role-badge .badge { background: var(--appearance-sidebar-color) !important; border-color: color-mix(in srgb, var(--appearance-sidebar-contrast) 40%, transparent) !important; color: var(--appearance-sidebar-contrast) !important; }
 .appearance-root .user-colour-sidebar > div > button { border-color: color-mix(in srgb, var(--appearance-accent-contrast) 35%, transparent); color: var(--appearance-accent-contrast); }
 .appearance-root.sidebar-light .user-colour-sidebar { background: #f8fafc !important; color: #1f2937 !important; }
 .appearance-root.sidebar-light .user-colour-sidebar .text-white, .appearance-root.sidebar-light .user-colour-sidebar .text-navy-100, .appearance-root.sidebar-light .user-colour-sidebar .text-navy-200 { color: #334155 !important; }
