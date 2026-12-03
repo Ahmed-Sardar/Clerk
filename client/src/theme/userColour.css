@@ -24,12 +24,31 @@ aside.user-colour-sidebar {
   border-color: rgb(var(--user-on-colour-rgb) / 18%);
 }
 
+.user-colour-sidebar .sidebar-role-badge .badge {
+  background-color: var(--user-colour) !important;
+  border-color: rgb(var(--user-on-colour-rgb) / 35%) !important;
+  color: var(--user-on-colour) !important;
+}
+
 .sidebar-colour-picker summary::-webkit-details-marker {
   display: none;
 }
 
 .sidebar-colour-picker summary:hover {
   background-color: rgb(var(--user-on-colour-rgb) / 8%);
+}
+
+.sidebar-colour-picker summary {
+  min-height: 3.25rem;
+}
+
+.sidebar-colour-picker[open] summary .lucide-chevron-down {
+  transform: rotate(180deg);
+}
+
+.user-colour-sidebar .colour-current {
+  border-color: rgb(var(--user-on-colour-rgb) / 70%);
+  box-shadow: 0 0 0 2px rgb(var(--user-colour-rgb) / 35%);
 }
 
 .user-colour-sidebar :focus-visible {

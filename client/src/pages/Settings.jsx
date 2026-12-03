@@ -7,9 +7,11 @@ import { useToast } from '../context/ToastContext.jsx';
 import { RoleBadge } from '../components/StatusBadge.jsx';
 import { Spinner } from '../components/States.jsx';
 import { formatDateTime } from '../lib/format.js';
+import { useAppearance } from '../context/AppearanceContext.jsx';
 
 const Settings = () => {
   const { user, setUser, isAdmin, logout } = useAuth();
+  const { setOpen } = useAppearance();
   const toast = useToast();
   const [profileError, setProfileError] = useState('');
   const [passwordError, setPasswordError] = useState('');
@@ -92,6 +94,11 @@ const Settings = () => {
   return (
     <div className="grid gap-4 xl:grid-cols-2">
       <div className="space-y-4">
+        <div className="app-card p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900"><Sparkles className="h-4 w-4 text-[var(--appearance-accent)]" /> Appearance</h2>
+          <p className="mt-1 text-sm text-slate-600">Customize density, colours, navigation, sidebar, shape and surface tint.</p>
+          <button type="button" className="btn btn-primary btn-sm mt-3" onClick={() => setOpen(true)}>Open appearance settings</button>
+        </div>
         <div className="app-card p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
             <UserCog className="h-4 w-4 text-navy-700" /> Profile
