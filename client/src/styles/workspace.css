@@ -129,6 +129,12 @@
 .invoice-workspace .badge-info { color: #147b93; background: #f0fafd; border-color: #addde8; }
 .invoice-workspace .badge-primary { color: var(--workspace-accent); background: var(--workspace-accent-soft); border-color: color-mix(in srgb, var(--workspace-accent) 30%, white); }
 .invoice-workspace .badge-ghost { color: #747887; background: #fafafa; border-color: #dedee6; }
+.invoice-workspace .workspace-sidebar-account .badge {
+  color: #493582;
+  background: #f3efff;
+  border-color: #dcd2f5;
+  font-weight: 600;
+}
 .invoice-workspace .join { background: #f7f7fa; border: 1px solid #efeff4; padding: 3px; border-radius: 9px; gap: 2px; }
 .invoice-workspace .join .btn { border: 0; border-radius: 6px; margin: 0; min-height: 28px; padding: 5px 10px; font-size: 10px; }
 .invoice-workspace .join .btn-outline { background: transparent; color: #747887; }
