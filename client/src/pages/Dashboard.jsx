@@ -14,7 +14,6 @@ import {
   XCircle,
 } from 'lucide-react';
 import api from '../api/client.js';
-import { useAuth } from '../context/AuthContext.jsx';
 import { DuplicateBadge, StatusBadge } from '../components/StatusBadge.jsx';
 import { EmptyState, ErrorState, SkeletonCards, SkeletonRows } from '../components/States.jsx';
 import { formatDateTime, formatMoney, timeAgo } from '../lib/format.js';
@@ -46,38 +45,30 @@ const ACTION_LABELS = {
 };
 
 const StatCard = ({ label, value, hint, icon: Icon, tone = 'navy', to }) => {
-  const tones = {
-    navy: 'bg-navy-50 text-navy-800',
-    green: 'bg-emerald-50 text-emerald-700',
-    amber: 'bg-amber-50 text-amber-700',
-    red: 'bg-red-50 text-red-700',
-    slate: 'bg-slate-100 text-slate-700',
-  };
   const body = (
     <>
-      <div className="flex items-start justify-between gap-2">
-        <p className="stat-label">{label}</p>
-        <span className={`rounded-lg p-1.5 ${tones[tone]}`}>
-          <Icon className="h-4 w-4" />
+      <div className="workspace-kpi-header">
+        <span className="workspace-kpi-icon" data-tone={tone}>
+          <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
         </span>
+        <p className="stat-label">{label}</p>
       </div>
-      <p className="mt-2 text-2xl font-semibold text-slate-900">{value}</p>
-      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+      <p className="workspace-kpi-value">{value}</p>
+      {hint && <p className="workspace-kpi-hint">{hint}</p>}
     </>
   );
 
   if (to) {
     return (
-      <Link to={to} className="app-card block p-4 transition hover:border-navy-300 hover:shadow-md">
+      <Link to={to} className="app-card workspace-kpi">
         {body}
       </Link>
     );
   }
-  return <div className="app-card p-4">{body}</div>;
+  return <div className="app-card workspace-kpi">{body}</div>;
 };
 
 const Dashboard = () => {
-  const { user } = useAuth();
   const [range, setRange] = useState('30d');
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -104,13 +95,11 @@ const Dashboard = () => {
 
   return (
     <div className="min-w-0 space-y-6 [&_.badge]:h-auto [&_.badge]:min-h-6 [&_.badge]:px-2.5 [&_.badge]:py-1 [&_.badge]:leading-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="workspace-dashboard-toolbar flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900">
-            Welcome back, {user?.name?.split(' ')[0]}
-          </h2>
+          <h2 className="text-lg font-semibold text-slate-900">Invoice overview</h2>
           <p className="text-sm text-slate-600">
-            Live figures from MongoDB · generated {data ? formatDateTime(data.generatedAt) : '—'}
+            Last updated {data ? formatDateTime(data.generatedAt) : '—'}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -146,7 +135,7 @@ const Dashboard = () => {
 
       {data && (
         <>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+          <div className="workspace-kpi-grid">
             <StatCard
               label="Total invoices"
               value={totals.totalInvoices}
@@ -159,6 +148,7 @@ const Dashboard = () => {
               value={totals.processedInvoices}
               hint={`${totals.failedInvoices} failed`}
               icon={ClipboardList}
+              tone="slate"
               to="/invoices/history"
             />
             <StatCard
@@ -207,10 +197,10 @@ const Dashboard = () => {
               }
             />
           ) : (
-            <div className="grid min-w-0 gap-6 2xl:grid-cols-3">
-              <div className="app-card min-w-0 overflow-hidden 2xl:col-span-2">
-                <div className="flex items-center justify-between border-b border-base-300 px-4 py-4">
-                  <h3 className="font-semibold text-slate-900">Recent invoices</h3>
+            <div className="workspace-recent-grid">
+              <div className="app-card min-w-0 overflow-hidden">
+                <div className="workspace-section-header">
+                  <div><h3>Recent invoices</h3><p>Your latest uploads, ready for a closer look.</p></div>
                   <Link to="/invoices/history" className="text-sm font-medium text-navy-700 hover:underline">
                     View all
                   </Link>
@@ -219,11 +209,11 @@ const Dashboard = () => {
                   <table className="table w-full min-w-[820px] text-sm [&_td]:align-middle [&_th]:whitespace-nowrap">
                     <thead>
                       <tr className="border-b border-base-300">
-                        <th className="table-cell-head">Invoice</th>
+                        <th className="table-cell-head">Invoice number</th>
                         <th className="table-cell-head">Vendor</th>
                         <th className="table-cell-head">Amount</th>
                         <th className="table-cell-head">Status</th>
-                        <th className="table-cell-head">Duplicate</th>
+                        <th className="table-cell-head">Duplicate status</th>
                         <th className="table-cell-head">Actions</th>
                       </tr>
                     </thead>
@@ -239,7 +229,7 @@ const Dashboard = () => {
                             </p>
                           </td>
                           <td className="min-w-[180px] max-w-[260px] px-4 py-4 text-sm leading-6 text-slate-700">
-                            {invoice.vendor?.name || '—'}
+                            <div className="workspace-vendor"><span className="workspace-vendor-avatar" aria-hidden="true">{invoice.vendor?.name?.trim().slice(0, 2).toUpperCase() || 'IN'}</span><span>{invoice.vendor?.name || '—'}</span></div>
                           </td>
                           <td className="whitespace-nowrap px-4 py-4 text-sm font-medium text-slate-900">
                             {formatMoney(invoice.grandTotal, invoice.currency)}
@@ -266,11 +256,11 @@ const Dashboard = () => {
               </div>
 
               <div className="app-card min-w-0">
-                <div className="flex items-center justify-between border-b border-base-300 px-4 py-4">
+                <div className="workspace-section-header border-b border-base-300">
                   <h3 className="font-semibold text-slate-900">Recent activity</h3>
                   <Activity className="h-4 w-4 text-slate-400" />
                 </div>
-                <ul className="divide-y divide-base-200">
+                <ul className="workspace-activity-list divide-y divide-base-200">
                   {data.recentActivity.length === 0 && (
                     <li className="px-4 py-6 text-center text-sm text-slate-500">No activity yet.</li>
                   )}
@@ -302,7 +292,7 @@ const Dashboard = () => {
           )}
 
           {data.rangeStats && (
-            <div className="app-card px-4 py-3 text-sm text-slate-600">
+            <div className="app-card workspace-range-summary px-4 py-3 text-sm text-slate-600">
               Last {data.rangeStats.days} days: <strong>{data.rangeStats.created}</strong> uploaded,{' '}
               <strong>{data.rangeStats.approved}</strong> approved,{' '}
               <strong>{data.rangeStats.rejected}</strong> rejected,{' '}
