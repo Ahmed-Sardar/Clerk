@@ -26,15 +26,7 @@ const initials = (name = '') => name.split(' ').filter(Boolean).slice(0, 2)
   .map((part) => part[0]?.toUpperCase()).join('') || 'U';
 
 const SidebarContent = ({ onNavigate }) => {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-  const toast = useToast();
-
-  const handleLogout = async () => {
-    await logout();
-    toast.success('Signed out.');
-    navigate('/login', { replace: true });
-  };
+  const { user } = useAuth();
 
   return (
     <div className="workspace-sidebar-content">
@@ -66,9 +58,6 @@ const SidebarContent = ({ onNavigate }) => {
             </div>
           </div>
           <div className="mb-3"><RoleBadge role={user?.role} /></div>
-          <button type="button" onClick={handleLogout} className="workspace-signout">
-            <LogOut size={16} strokeWidth={1.7} /> Sign out
-          </button>
         </div>
       </div>
     </div>
@@ -81,8 +70,16 @@ const Layout = () => {
   const mobilePanel = useRef(null);
   const profileMenu = useRef(null);
   const location = useLocation();
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const toast = useToast();
   const { vars, setOpen: setAppearanceOpen } = useAppearance();
+
+  const handleLogout = async () => {
+    await logout();
+    toast.success('Signed out.');
+    navigate('/login', { replace: true });
+  };
 
   useEffect(() => {
     setMobileOpen(false);
@@ -162,6 +159,7 @@ const Layout = () => {
                   <p className="workspace-account-email">{user?.email}</p>
                   <Link to="/settings"><Settings size={16} /> Profile & settings</Link>
                   <button type="button" onClick={() => { setProfileOpen(false); setAppearanceOpen(true); }}><Palette size={16} /> Customize appearance</button>
+                  <button type="button" onClick={handleLogout} className="workspace-profile-signout"><LogOut size={16} strokeWidth={1.7} /> Sign out</button>
                 </div>
               </>}
             </div>
