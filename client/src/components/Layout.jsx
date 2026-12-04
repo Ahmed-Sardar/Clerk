@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   Activity, ChevronDown, CopyCheck, FileText, LayoutDashboard, LogOut,
   Menu, Palette, ScrollText, Search, Settings, ShieldCheck, UploadCloud, X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
-import { useToast } from '../context/ToastContext.jsx';
 import { RoleBadge } from './StatusBadge.jsx';
 import AppearanceDrawer from './AppearanceDrawer.jsx';
 import SidebarColourPicker from './SidebarColourPicker.jsx';
+import SignOutButton from './SignOutButton.jsx';
 import { useAppearance } from '../context/AppearanceContext.jsx';
 import '../styles/workspace.css';
 
@@ -70,16 +70,8 @@ const Layout = () => {
   const mobilePanel = useRef(null);
   const profileMenu = useRef(null);
   const location = useLocation();
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-  const toast = useToast();
+  const { user } = useAuth();
   const { vars, setOpen: setAppearanceOpen } = useAppearance();
-
-  const handleLogout = async () => {
-    await logout();
-    toast.success('Signed out.');
-    navigate('/login', { replace: true });
-  };
 
   useEffect(() => {
     setMobileOpen(false);
@@ -90,7 +82,8 @@ const Layout = () => {
     if (!mobileOpen && !profileOpen) return undefined;
     const returnFocus = document.activeElement;
     const panel = mobileOpen ? mobilePanel.current : profileMenu.current;
-    const focusable = () => [...(panel?.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]') || [])];
+    const focusable = () => [...(panel?.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]') || [])]
+      .filter((element) => element.getClientRects().length > 0);
     focusable()[0]?.focus();
     const onKeyDown = (event) => {
       if (event.key === 'Escape') { setMobileOpen(false); setProfileOpen(false); }
@@ -159,7 +152,7 @@ const Layout = () => {
                   <p className="workspace-account-email">{user?.email}</p>
                   <Link to="/settings"><Settings size={16} /> Profile & settings</Link>
                   <button type="button" onClick={() => { setProfileOpen(false); setAppearanceOpen(true); }}><Palette size={16} /> Customize appearance</button>
-                  <button type="button" onClick={handleLogout} className="workspace-profile-signout"><LogOut size={16} strokeWidth={1.7} /> Sign out</button>
+                  <SignOutButton className="workspace-profile-signout"><LogOut size={16} strokeWidth={1.7} /> Sign out</SignOutButton>
                 </div>
               </>}
             </div>

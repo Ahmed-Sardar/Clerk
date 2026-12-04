@@ -6,11 +6,12 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { RoleBadge } from '../components/StatusBadge.jsx';
 import { Spinner } from '../components/States.jsx';
+import SignOutButton from '../components/SignOutButton.jsx';
 import { formatDateTime } from '../lib/format.js';
 import { useAppearance } from '../context/AppearanceContext.jsx';
 
 const Settings = () => {
-  const { user, setUser, isAdmin, logout } = useAuth();
+  const { user, setUser, isAdmin } = useAuth();
   const { setOpen } = useAppearance();
   const toast = useToast();
   const [profileError, setProfileError] = useState('');
@@ -279,9 +280,7 @@ const Settings = () => {
             You are signed in as {user?.email} with the {user?.role} role. Sessions use an httpOnly
             cookie that survives page refreshes.
           </p>
-          <button type="button" className="btn btn-outline btn-sm mt-3" onClick={() => logout()}>
-            Sign out
-          </button>
+          <SignOutButton className="btn btn-outline btn-sm mt-3" />
         </div>
       </div>
 
