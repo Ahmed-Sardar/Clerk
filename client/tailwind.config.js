@@ -20,6 +20,13 @@ export default {
   theme: {
     extend: {
       textColor: textPalette,
+      fontWeight: {
+        light: '400',
+        normal: '500',
+        medium: '600',
+        semibold: '650',
+        bold: '750',
+      },
       colors: {
         navy: {
           50: '#f2f6fb',
