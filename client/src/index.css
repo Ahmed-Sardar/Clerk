@@ -11,11 +11,12 @@
 
   body {
     @apply bg-base-200 text-base-content antialiased;
+    font-weight: 500;
   }
 
   input::placeholder,
   textarea::placeholder {
-    color: #868c96;
+    color: #555e6c;
   }
 
   * {
