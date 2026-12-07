@@ -53,7 +53,7 @@
   padding-top: 1rem;
   padding-bottom: 1rem;
   background: #f8fafc;
-  color: #475569;
+  color: #3d495a;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.055em;
@@ -97,37 +97,37 @@
 .workspace-data .badge-error {
   border-color: #fecaca;
   background: #fef2f2;
-  color: #991b1b;
+  color: #841717;
 }
 
 .workspace-data .badge-warning {
   border-color: #fde68a;
   background: #fffbeb;
-  color: #92400e;
+  color: #7e370c;
 }
 
 .workspace-data .badge-success {
   border-color: #bbf7d0;
   background: #f0fdf4;
-  color: #166534;
+  color: #13572d;
 }
 
 .workspace-data .badge-info {
   border-color: #bae6fd;
   background: #f0f9ff;
-  color: #075985;
+  color: #064d72;
 }
 
 .workspace-data .badge-primary {
   border-color: #c7d8ec;
   background: #f2f6fb;
-  color: #234265;
+  color: #1e3957;
 }
 
 .workspace-data .badge-ghost {
   border-color: #e2e8f0;
   background: #f8fafc;
-  color: #475569;
+  color: #3d495a;
 }
 
 .workspace-table .badge {
