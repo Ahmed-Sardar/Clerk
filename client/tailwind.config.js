@@ -1,8 +1,25 @@
+import colors from 'tailwindcss/colors';
+
+// Darken foreground utilities without changing backgrounds, borders or rings.
+const darkerText = (hex) => `#${hex.slice(1).match(/../g).map((channel) =>
+  Math.round(parseInt(channel, 16) * 0.86).toString(16).padStart(2, '0')
+).join('')}`;
+const textPalette = Object.fromEntries(
+  ['slate', 'gray', 'zinc', 'neutral', 'stone', 'red', 'orange', 'amber', 'yellow',
+    'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet',
+    'purple', 'fuchsia', 'pink', 'rose'].map((name) => [name,
+    Object.fromEntries(Object.entries(colors[name])
+      .filter(([shade]) => Number(shade) >= 400)
+      .map(([shade, hex]) => [shade, darkerText(hex)])),
+  ])
+);
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
+      textColor: textPalette,
       colors: {
         navy: {
           50: '#f2f6fb',

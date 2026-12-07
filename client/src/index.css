@@ -13,6 +13,11 @@
     @apply bg-base-200 text-base-content antialiased;
   }
 
+  input::placeholder,
+  textarea::placeholder {
+    color: #868c96;
+  }
+
   * {
     scrollbar-width: thin;
   }
