@@ -65,6 +65,8 @@
 .workspace-sidebar-bottom > button { margin: 0 0 15px; width: 100%; border: 0; color: #585a66; padding: 10px 12px; font-size: 11px; font-weight: 600; }
 .workspace-sidebar-bottom > button:hover { background: var(--workspace-accent-soft); color: color-mix(in srgb, var(--workspace-accent) 86%, black); }
 .workspace-sidebar-account { padding: 18px 10px 0; border-top: 1px solid var(--workspace-border); }
+.workspace-sidebar-signout { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px; padding: 10px 12px; border: 0; border-radius: 8px; background: transparent; color: #a84540; font-size: 11px; font-weight: 600; text-align: left; }
+.workspace-sidebar-signout:hover { background: #fff3f2; color: #8f342f; }
 .workspace-avatar { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 33px; height: 33px; border-radius: 50%; background: #ede9ff; color: #5a45a9; font-weight: 650; font-size: 11px; }
 .workspace-account-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--workspace-muted); font-size: 10px; margin-top: 2px; }
 .workspace-content { min-width: 0; background: #fff; }
@@ -192,6 +194,7 @@
 .appearance-root.sidebar-dark .workspace-sidebar,
 .appearance-root.sidebar-system .workspace-sidebar { background: var(--appearance-sidebar-color); color: var(--appearance-sidebar-contrast); }
 .appearance-root:is(.sidebar-dark, .sidebar-system) .workspace-sidebar :is(.workspace-brand-name, .workspace-brand-caption, .workspace-nav-label, .workspace-nav-link, .workspace-account-email, .workspace-sidebar-bottom > button) { color: inherit; }
+.appearance-root:is(.sidebar-dark, .sidebar-system) .workspace-sidebar .workspace-sidebar-signout:hover { background: #ffffff1a; }
 .appearance-root:is(.sidebar-dark, .sidebar-system) .workspace-sidebar .workspace-nav-link svg { color: inherit; }
 .appearance-root.sidebar-plain .workspace-sidebar { background: #fff; }
 .appearance-root.rail-deep .workspace-nav-link.is-active { background: color-mix(in srgb, var(--workspace-accent) 75%, #171923); }

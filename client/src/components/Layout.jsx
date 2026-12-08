@@ -59,6 +59,7 @@ const SidebarContent = ({ onNavigate }) => {
           </div>
           <div className="mb-3"><RoleBadge role={user?.role} /></div>
         </div>
+        <SignOutButton className="workspace-sidebar-signout"><LogOut size={16} strokeWidth={1.7} /> Sign out</SignOutButton>
       </div>
     </div>
   );
