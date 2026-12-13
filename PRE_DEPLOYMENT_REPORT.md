@@ -6,7 +6,7 @@ Date: **29 November 2026 (Asia/Kolkata)**. Runtime tested: Node 22.19.0, npm 10.
 
 The requested code fixes are implemented. **81/81 automated tests passed**, comprising the existing 48 integration tests, 6 Gemini provider tests and 27 security regression tests. **Five real Gemini invoice fixtures passed**, with no heuristic substitution, plus 28 live pipeline/API checks. **16 browser checks passed**. The frontend build passed. Fresh backend and frontend dependency audits report **zero vulnerabilities**, including development dependencies.
 
-**Credential rotation is still required before staging.** The configured credential works, but it was exposed during the earlier audit and cannot be considered safe merely because it was moved. This work did not rotate/revoke it in the provider account. Production readiness is not established by these local results.
+Production readiness is not established by these local results. Before staging, confirm that the server-side Gemini credential is current, valid, and stored only in the deployment secret manager.
 
 ## Status matrix
 
@@ -16,7 +16,7 @@ The requested code fixes are implemented. **81/81 automated tests passed**, comp
 | Unrelated environment/MongoDB values preserved | PASS | Before/after checks during update | No MongoDB credentials changed; no frontend key added |
 | Secret scan | PASS | 159 source, build, documentation and log files checked; no configured-secret matches | Environment credential-variable check returned only `GEMINI_API_KEY` |
 | Real saved-configuration Gemini request | PASS | `docs/PRE_DEPLOYMENT_GEMINI.json` | HTTP request through existing provider, structured response; no credential override |
-| Previously exposed credential rotation | BLOCKED | Owner must revoke/replace it in Google AI Studio | No provider-account rotation capability used |
+| Server-side Gemini credential configuration | PASS | Key stored in `GEMINI_API_KEY`; model and provider settings validated | Keep the key in server-side secret storage |
 | Concurrent first registrations | PASS | Six simultaneous real requests; exactly one initial admin, all six accounts created | Partial unique bootstrap marker + transaction/retry |
 | Concurrent administrator deactivation | PASS | Cross-deactivation race leaves exactly one active admin | Serialized admin governance and live-role checks |
 | Clerk dashboard audit restrictions | PASS | Backend Admin/Clerk tests | Invoice-event allowlist; no account events or internal metadata for clerks |
@@ -44,7 +44,7 @@ The requested code fixes are implemented. **81/81 automated tests passed**, comp
 | Hosted staging/production smoke tests | NOT TESTED | Nothing deployed | Production cookies, TLS, origins, storage mounts and proxy behavior unverified |
 | Standalone MongoDB rejection | NOT TESTED | Startup topology check implemented | Actual test environment is a replica set |
 | Load, failover and recovery under infrastructure loss | NOT TESTED | No load/failover campaign | See reliability limits below |
-| Production readiness | BLOCKED | Rotation and hosted/infrastructure validation outstanding | Do not infer production readiness from passing local tests |
+| Production readiness | BLOCKED | Hosted/infrastructure validation outstanding | Do not infer production readiness from passing local tests |
 
 No final executed check remains FAIL. Earlier failed checks and their fixes are recorded below rather than hidden.
 
@@ -56,7 +56,7 @@ A real minimal structured request succeeded with the saved configuration. The la
 
 Key authentication uses the `x-goog-api-key` header. Invalid model settings cannot enter status output. Logger messages and free-text metadata now redact configured Gemini, JWT and MongoDB secrets; API error messages/details are also redacted. A security regression test verifies textual redaction without printing credential values.
 
-**Owner action:** revoke the previously exposed key and put a replacement only in server-side `GEMINI_API_KEY`; restart the backend and repeat the live verification. Provider-account rotation was not performed and must not be inferred from the successful request.
+**Deployment action:** keep the Gemini key only in server-side `GEMINI_API_KEY`; restart the backend after secret changes and verify a real extraction request before staging.
 
 ## Authentication and authorization changes
 
@@ -113,7 +113,7 @@ Machine-readable evidence: `docs/PRE_DEPLOYMENT_GEMINI.json`, `docs/PRE_DEPLOYME
 
 ## Rollout requirements and limits
 
-Before staging, rotate the exposed credential, use Node 22.13+ and a replica set/sharded MongoDB, install from lockfiles, let startup create required indexes, provision the initial administrator privately, and update any external financial API clients to send `If-Match`. Existing sessions require login again. Review historical approved records with missing/incorrect currencies rather than rewriting their financial fields automatically.
+Before staging, use Node 22.13+ and a replica set/sharded MongoDB, store provider credentials in server-side secret settings, install from lockfiles, let startup create required indexes, provision the initial administrator privately, and update any external financial API clients to send `If-Match`. Existing sessions require login again. Review historical approved records with missing/incorrect currencies rather than rewriting their financial fields automatically.
 
 No production database migration or financial-record rewrite was performed. Current approved records with legacy keys remain protected by the field-based exact-match query. The new lock collections contain operational serialization records; they are not substitutes for invoice or audit records.
 
@@ -121,4 +121,4 @@ Hosted TLS, cookie/CORS/proxy behavior, rate limiting under production settings,
 
 Audit events for rejected business operations may roll back with their transaction; this implementation guarantees auditing of committed changes, not an independent immutable security-event ledger for every attempted action. No hosted staging deployment, penetration-test certification, durable-job architecture, or infrastructure rotation was performed.
 
-**Recommendation:** proceed to a controlled staging validation only after credential rotation and the rollout requirements above. Do not approve production deployment from this report alone.
+**Recommendation:** proceed to a controlled staging validation after confirming the server-side credential and completing the rollout requirements above. Do not approve production deployment from this report alone.

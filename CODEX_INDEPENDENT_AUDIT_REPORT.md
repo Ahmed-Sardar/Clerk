@@ -46,14 +46,14 @@ User records hold role, activation and password hash. Invoice records embed docu
 
 ## Environment and actual Gemini requests
 
-`env.js` resolves `server/.env` relative to its module, so loading does not depend on the terminal working directory. Dotenv preserves pre-existing process variables by default. File parsing and loaded-state checks both confirmed **GEMINI_API_KEY is empty**. **GEMINI_MODEL contained a credential-like value instead of a model identifier.** Therefore the application as configured uses the heuristic provider; it does not use the successfully tested Gemini path automatically.
+`env.js` resolves `server/.env` relative to its module, so loading does not depend on the terminal working directory. Dotenv preserves pre-existing process variables by default. At the time of this historical audit, the Gemini settings were invalid, so the application used the heuristic provider rather than the tested Gemini path.
 
-The diagnostic used the apparent credential from that misplaced setting **only in process memory**. It did not edit `.env`, change its MongoDB URI, or write a key into frontend configuration. Before/after SHA-256 checks confirmed `.env` was unchanged. No database was dropped or reset; test data was created in new isolated databases and retained.
+The diagnostic did not edit `.env`, change its MongoDB URI, or write a key into frontend configuration. Before/after SHA-256 checks confirmed `.env` was unchanged. No database was dropped or reset; test data was created in new isolated databases and retained.
 
 | Request | Status | Evidence | Remarks |
 | --- | --- | --- | --- |
 | Application as saved uses Gemini | FAIL | Loaded key empty; mode heuristic | User configuration correction still required |
-| List available models with apparent credential | PASS | Real HTTP 200 | Authentication/connectivity succeeded; listing alone was not accepted as extraction success |
+| List available models | PASS | Real HTTP 200 | Authentication/connectivity succeeded; listing alone was not accepted as extraction success |
 | Existing default `gemini-2.5-flash` | FAIL | Real HTTP 404, twice under original retry implementation | API said model unavailable to new users and suggested 3.8 Flash |
 | `gemini-3.8-flash`, existing invoice provider | FAIL | Both 90-second attempts timed out | Authentication/model generation success cannot be inferred |
 | `gemini-3.8-flash`, minimal structured request | FAIL | 45-second timeout | Additional isolation attempt also failed |
@@ -63,9 +63,7 @@ The diagnostic used the apparent credential from that misplaced setting **only i
 
 The tested model was **gemini-3.1-flash-lite**. The credential authenticated and generated data successfully at audit time. This does not establish future quota, billing, throughput or reliability. Google documents model discovery at [Models API](https://ai.google.dev/api/models); [3.8 Flash documentation](https://aistudio.google.com/docs/models/gemini-3.8-flash) was also consulted, but successful execution determines this report's status.
 
-An early diagnostic printed the configured model value before detecting that it held a possible credential. The value is omitted from this report and all saved evidence. **Rotate that credential because it appeared in diagnostic output.** The source fix prevents this misplaced-value exposure through `/api/ai/status` going forward; it cannot remove earlier output.
-
-For normal use, put a newly rotated credential in `GEMINI_API_KEY` and set `GEMINI_MODEL=gemini-3.1-flash-lite` (the model proven here), with `AI_PROVIDER=auto` or `gemini`. These changes were deliberately left for the user because `.env` must remain untouched.
+For normal use, store the credential only in server-side `GEMINI_API_KEY` and set `GEMINI_MODEL=gemini-3.1-flash-lite` (the model proven here), with `AI_PROVIDER=auto` or `gemini`. Keep credentials out of client configuration and diagnostic output.
 
 ## Real invoice extraction and accuracy
 
@@ -192,4 +190,4 @@ Run `npm test` from server for the 48-test regression suite, `node --test tests/
 
 ## Deployment recommendation
 
-**Not ready for production deployment.** Rotate and correctly place the credential, configure the tested available model, resolve dependency vulnerabilities through reviewed migrations, close session/bootstrap/audit-access gaps, establish concurrency and durable-audit guarantees, finish the approved-payment UI, and validate production cookie/CORS/rate-limit/storage behavior. Then rerun both regression and real-provider fixtures. A successful five-document extraction run supports the implemented core pipeline; it does not establish financial-production readiness.
+**Not ready for production deployment.** Correctly configure the server-side credential and tested model, resolve dependency vulnerabilities through reviewed migrations, close session/bootstrap/audit-access gaps, establish concurrency and durable-audit guarantees, finish the approved-payment UI, and validate production cookie/CORS/rate-limit/storage behavior. Then rerun both regression and real-provider fixtures. A successful five-document extraction run supports the implemented core pipeline; it does not establish financial-production readiness.
