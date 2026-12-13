@@ -44,5 +44,5 @@
   },
   "frontendBuild": "PASS",
   "deployment": "NOT TESTED",
-  "credentialRotation": "BLOCKED: owner action required"
+  "credentialStorage": "Server-side secret configuration required for deployment"
 }

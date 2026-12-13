@@ -24,7 +24,7 @@ Duplicate identity includes currency. A transactional identity lock serializes a
 
 Run `npm run test:all` in server for the original integration suite, provider tests and security regression tests. Tests create and retain isolated databases; they do not reset the application database. Use `npm ci` for reproducible installs. Keep pdf-to-img and the direct PDF.js dependency aligned when upgrading them.
 
-Keep the key only in server-side `GEMINI_API_KEY`; use `GEMINI_MODEL=gemini-3.1-flash-lite` and `AI_PROVIDER=auto` or `gemini`. Rotate the previously exposed credential in Google AI Studio. No deployment has been performed.
+Keep the key only in server-side `GEMINI_API_KEY`; use `GEMINI_MODEL=gemini-3.1-flash-lite` and `AI_PROVIDER=auto` or `gemini`. No deployment has been performed.
 
 ## 1. The problem, in my words
 
