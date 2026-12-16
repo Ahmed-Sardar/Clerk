@@ -159,7 +159,7 @@ Client: optional `VITE_API_URL` (defaults to the dev proxy).
 - Admins can change roles and deactivate users under **Settings**, and are the only ones who see **Audit logs**.
 - Admins can delete invoices from **Invoice history** or **Invoice review** after confirmation. The invoice is permanently removed, audit history is retained, and its document is queued for cleanup. Approved/paid invoices display an additional warning. See [Admin invoice deletion](docs/ADMIN_INVOICE_DELETION.md).
 - Sessions use an httpOnly cookie (`ig_session`); a bearer token is also accepted for API clients. Refreshing the page keeps you signed in.
-- Demo data (`npm run seed`): `admin@invoiceguard.dev` and `clerk@invoiceguard.dev`, password `Password123`. Change these before any real deployment.
+- Demo data (`npm run seed`): `admin@invoiceguard.dev` and `clerk@invoiceguard.dev`, password `Password123`.
 
 ### API surface
 
